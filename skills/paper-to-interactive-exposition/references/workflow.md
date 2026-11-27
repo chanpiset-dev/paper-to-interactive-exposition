@@ -1,0 +1,53 @@
+# Workflow and approval gates
+
+## Phase 0 — Contract and sources
+
+Inspect uploads, exact revisions and any existing files. Record title, author, year, DOI or approved public URL, version, pages, equations, tables and figures. Distinguish accessible source material from unavailable references. Extract source claims into a ledger; if text is garbled inspect the original page image. Ask before exposing private files, copyrighted figures or personal data. For empirical work, record dataset permissions and the distinction between raw, processed, simulated and unavailable data.
+
+## Phase 1 — Learning architecture
+
+Design the sequence by intellectual dependency, not automatically by paper section order. Identify the central question, intended reader, prerequisites, primary claims, proof or evidence mechanisms and limitations. Give each chapter a unique role. Use a dependency map to detect cycles, missing lemmas and premature notation. Choose chapter count based on the paper; never force a fourteen-chapter structure.
+
+A useful adaptable progression: problem and model → concrete intuition → precise definitions → principal results → proof/evidence and mechanisms → alternative interpretations and experiments → extensions and limitations → references. A short paper may fit one article with sections. A survey may instead use thematic chapters. First explain the governing equation or study design; then compare models. Preview results in plain language only after the reader knows what the claims concern.
+
+Deliver a detailed outline with objective, prerequisites, key equations/claims, proof/evidence, examples, figures, source mapping and dependencies for each section. Review scope before implementation in guided mode.
+
+## Phase 2 — Scientific content design
+
+For each section, specify first-use definitions, theorem assumptions or empirical methods, mathematical derivations, examples, citations, limitations and appendix material. Reconstruct missing intermediate steps without pretending that new deductions were in the paper. If proof repair is requested, show the original issue and explicitly label the correction. Use a source-to-website claim ledger. Verify claims independently where possible. Read scientific-rigor.md.
+
+## Phase 3 — Visualization design
+
+Prepare a figure contract for each visual. Select figures by educational necessity; do not aim for a quota. Specify exact equations or data, dimensions, units, defaults, range, algorithms, time handling, expected behavior, accessibility and validation. Classify schematic, exact, numerical, stochastic, empirical or theorem classification. Choose one primary interaction and hide advanced controls. Read interactive-visualization.md.
+
+## Phase 4 — Design system and architecture
+
+Create a representative article layout with prose, display math, theorem/proof or evidence, figure, navigation and mobile view. Choose typography, spacing, color, graph standards, disclosure and accessibility conventions. Distill-inspired means integrating exposition and figures, not reproducing its design or adding animations for decoration. Decide static modular architecture early to avoid a monolithic source. Record fonts and dependencies and their licenses. Read editorial-design.md and engineering-and-release.md.
+
+## Phase 5 — Vertical slice
+
+Implement a complete representative section with real content and working interactions, not placeholders presented as final. Open/render the actual artifact, check mathematical rendering, default controls and responsive layout. Review against the exact source. In guided mode wait for approval; in end-to-end mode fix blocking problems and proceed. Version deliverables and preserve previous work.
+
+## Phase 6 — Remaining content
+
+Build in dependency order, updating shared symbols, theorem IDs, figure IDs, navigation, cross-references and source ledger. Reuse shared code. Test each batch. Do not repeatedly rewrite approved chapters. Add meaningful transition paragraphs rather than templated chapter labels. Recompute numerical results from documented inputs; if data are unavailable, label demonstrations as synthetic or illustrative.
+
+## Phase 7 — Separate audits
+
+Perform distinct passes, not a single generic review:
+
+- Scientific: inspect every principal claim, its assumptions, proof or evidence, endpoints, limiting steps, source correspondence and supplementary claims. Review dependency chains and source discrepancies. Verify externally when requested; absence of a matching search hit is not novelty evidence.
+- Pedagogical: read in order as a first-time target reader. Flag equations introduced too late, undefined symbols, unexplained claims, missing motivation, duplicate material and unjustified prerequisites.
+- Language: replace ambiguous phrases with precise explanations; remove unnecessary metadata, filler, revision history and repetitive captions; preserve qualifications.
+- UI/UX: inspect actual screenshots and interactions at desktop, tablet and mobile widths; identify visual clutter and readability issues, not just CSS properties.
+- Engineering: run build, static checks, browser regression, scientific checks, reproduction and performance measurements. Record skipped or failed tests.
+
+Use severity P0 (invalid claim, broken interaction, lost content, publication/privacy issue), P1 (important usability or proof clarity), P2 (polish). For review-only requests produce the report and a prioritized implementation brief, not modified files. Fix P0 before release. After approval implement only selected changes and run regression checks.
+
+## Phase 8 — Consolidate
+
+Keep original theorem statements identifiable. Centralize repeated arguments and notation without losing context. Add a theorem/claim index when useful. Match visible headings, navigation labels and semantic cross-references. Confirm bibliographic records and publication statuses; remove internal filenames and references the user explicitly excludes. Do not claim external access unless tested. Preserve meaningful limitations of numerical and empirical evidence.
+
+## Phase 9 — Handoff
+
+Deliver ZIP or repository patch plus README, source map, build commands, data provenance, tests and verification report. Include generated static pages if useful. Explain the source of truth, what was tested, any decisions made, and what remains pending. Do not silently publish or mutate remote repositories. If the user wants a standalone file, build an offline export when feasible; distinguish it from the editable project.
