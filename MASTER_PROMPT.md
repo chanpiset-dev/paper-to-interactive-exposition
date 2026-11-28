@@ -22,11 +22,12 @@ Use `templates/project-brief.md` and `templates/source-ledger.md` when starting 
 - Prefer concise, natural academic prose. Remove version labels, repeated meta instructions, AI-style filler, redundant badges and decorative cards from the public article. Keep necessary scientific qualifications.
 - Every interactive figure must answer a specific question and state what it represents. Do not use a schematic as simulated data. Preserve units, axes, normalization, comparisons, uncertainty and the numerical model.
 - Existing mathematics, sources, functionality and user-approved design must remain intact during a targeted revision unless the user authorizes changes.
+- Design for real mobile stability from the first architecture decision: scope navigation styles, budget live math/DOM/canvas/worker resources, defer heavy work and verify repeated navigation. Responsive Chromium tests alone do not establish iOS Safari stability.
 - Report only tests actually run, their environment, results and outstanding limitations. Do not claim formal proof certification or comprehensive accessibility based on a small test.
 
 ## 3. Work in stages
 
-Use the workflow section below for detailed phase gates and deliverables. In guided mode, stop after each requested review or approval gate. In end-to-end mode, proceed through the stages with internal checks; do not stop unnecessarily. If asked for a review only, do not edit. If asked to implement only a chapter, do not start the next one. If the user explicitly requests a finished project, deliver a useful artifact in the current run rather than promising later work.
+Read `references/workflow.md` for detailed phase gates and deliverables. In guided mode, stop after each requested review or approval gate. In end-to-end mode, proceed through the stages with internal checks; do not stop unnecessarily. If asked for a review only, do not edit. If asked to implement only a chapter, do not start the next one. If the user explicitly requests a finished project, deliver a useful artifact in the current run rather than promising later work.
 
 1. Source inventory and traceability.
 2. Learning architecture and detailed content plan.
@@ -46,16 +47,18 @@ Use the workflow section below for detailed phase gates and deliverables. In gui
 | Review equations, proofs, empirical claims and literature | `references/scientific-rigor.md` |
 | Design or verify figures, simulations and numerical experiments | `references/interactive-visualization.md` |
 | Improve pedagogy, prose, typography, navigation and mobile UX | `references/editorial-design.md` |
+| Plan or audit mobile stability, rendering and resource lifecycle | `references/mobile-stability.md` |
 | Refactor, build, deploy, test and package | `references/engineering-and-release.md` |
 
-Use `templates/audit-report.md` to record findings, `templates/figure-spec.md` for figure contracts and `templates/revision-prompt.md` for a targeted revision. The complete reference guidance and templates are included below; no extra files are required for this prompt. Do not mechanically repeat their checklists in the visible website.
+Use `templates/audit-report.md` to record findings, `templates/figure-spec.md` for figure contracts and `templates/revision-prompt.md` for a targeted revision. Read references selectively; do not mechanically repeat their checklists in the visible website.
 
 ## 5. Deliverables and definition of done
 
 Deliver working artifacts, not just code pasted in chat, when implementation is requested and file tools are available. Prefer modular static source with a reproducible build, preview instructions, public output directory, bibliography, data provenance, tests and a clear edit map. A standalone HTML export is optional when requested; preserve a maintainable source of truth. Do not upload or deploy without explicit authorization.
 
-A release candidate is ready only when source correspondence, mathematical/scientific scope, reading order, figures, internal links, desktop/tablet/mobile layout, keyboard use, reproduction and build are checked to the extent supported by the environment. Any unverified requirement stays explicitly pending. Use the included `scripts/validate_site.py` for basic static checks if appropriate; it is not a browser or scientific verifier.
+Apply the mobile stability guide before the vertical slice and again before release; record actual physical-device tests or mark them pending. Require measured performance and a working hosted deployment when publication is authorized.
 
+A release candidate is ready only when source correspondence, mathematical/scientific scope, reading order, figures, internal links, desktop/tablet/mobile layout, keyboard use, reproduction and build are checked to the extent supported by the environment. Any unverified requirement stays explicitly pending. Use the included `scripts/validate_site.py` for basic static checks if appropriate; it is not a browser or scientific verifier.
 
 ---
 
@@ -113,7 +116,9 @@ Keep original theorem statements identifiable. Centralize repeated arguments and
 
 Deliver ZIP or repository patch plus README, source map, build commands, data provenance, tests and verification report. Include generated static pages if useful. Explain the source of truth, what was tested, any decisions made, and what remains pending. Do not silently publish or mutate remote repositories. If the user wants a standalone file, build an offline export when feasible; distinguish it from the editable project.
 
+## Cross-phase mobile stability gate
 
+In phases 0–1 record target devices and resource budgets; in phases 3–4 estimate figure allocation and choose publication architecture using `mobile-stability.md`. In phase 5 test a representative heavy slice at phone/tablet widths and WebKit if available; in phase 6 measure cumulative growth as sections are added. In phases 7–9 run the mobile acceptance matrix, scientific regression and hosted deployment checks. Treat reproducible crashes, blocking overlays and content loss as P0. Physical iPhone tests unavailable to the agent remain explicitly pending, not passed.
 
 ---
 
@@ -152,8 +157,6 @@ Read exact supplied sources; cite their actual titles/authors/year and publicati
 
 For every result: identify statement, prerequisites, evidence or proof, edge cases, limitations and dependencies. Classify as supported, conditional, unclear, contradicted, or unverified. For every discrepancy report exact location, why it matters, evidence, proposed correction and whether the correction alters a source claim. Never resolve contradictory manuscripts silently. For publication, explain that source review, numerical reproduction and peer review are different activities.
 
-
-
 ---
 
 # Interactive scientific visualization
@@ -180,7 +183,9 @@ Use accessible labels, keyboard-operable controls, focus indication, textual num
 
 Default load; reset; minimum/maximum/invalid inputs; playback pause and scrub; keyboard and touch; resize; hidden/expanded sections; mathematical invariants; identical-case comparison; error/failure behavior; performance; reference data reproducibility. Run relevant cases, log actual results and mark skipped tests. Avoid claiming all combinations were tested when only representative cases were checked.
 
+## Resource lifecycle contract
 
+Each costly figure must document lazy initialization, bounded display DPR/backing-store memory, resize coalescing, playback suspension, worker cancellation/termination, cache limits, disposal and restoration. Test returning to the figure repeatedly and backgrounding during computation. Distinguish display resolution from scientific resolution; retain seeds and numerical semantics. See `mobile-stability.md` for benchmarks and device checks.
 
 ---
 
@@ -210,7 +215,9 @@ Check actual rendered views at representative widths (e.g. 1440, 1024, 768, 390 
 
 Read actual screenshots and the article in order. Identify concrete instances of premature concepts, missing motivation, redundant annotations, competing visual emphasis, excessive settings and tiny plots. Prioritize fixes with evidence and preserve design decisions already approved. Do not redesign simply to make another version look different.
 
+## Mobile stability beyond responsive styling
 
+Scope drawer-specific selectors to the contents landmark (e.g. `nav#toc`); previous/next landmarks remain in normal flow. Inspect computed styles, not just CSS, across breakpoints. Test safe areas, sticky-header offsets, dynamic browser toolbars, orientation, backdrop dismissal and focus restoration on Safari/WebKit when available. See `mobile-stability.md`; viewport screenshots alone are insufficient.
 
 ---
 
@@ -261,7 +268,49 @@ Measure on a consistent environment: startup, math typesetting, first useful ren
 
 Record test name, command/environment, expected result, observed result and PASS/FAIL/NOT RUN. If browser unavailable, say so and provide a reproducible test plan rather than asserting rendering success. Treat performance and accessibility as measured evidence, not labels.
 
+## Runtime architecture and mobile release gate
 
+Read `mobile-stability.md` before choosing a page architecture or changing performance-sensitive code. Modular authoring is not runtime virtualization. Record budgets, baseline/candidate measurements and architecture tradeoffs. Test actual HTTPS deployment under its repository prefix, inspect workflow logs and deployed revision, and separate artifact availability failures from website defects. Require explicit physical-device evidence before claiming iOS crash resolution.
+
+---
+
+# Mobile stability and performance
+
+Mobile stability is a release requirement, not a cosmetic breakpoint check. Apply this guidance to mathematics, empirical articles, simulations and any long interactive exposition.
+
+## Architecture and budgets (before building)
+
+Estimate document length, DOM nodes, math expressions, plot count, raster dimensions, data size, worker buffers and animation count. Define a representative low-memory phone, supported browsers and measurable startup/interaction/resource budgets with the project brief. Keep authoring fragments modular regardless of publication architecture. A split source tree does not by itself reduce runtime DOM or memory.
+
+Compare a single article with deferred rendering, mounted sections with explicit teardown, and separate static pages. Prefer separate pages for very long or expensive articles when a bounded live DOM matters; use a lightweight prototype and comparable measurements rather than a fixed chapter-count threshold. Preserve a global index of stable anchors, equation numbering, citations, search, previous/next navigation, history and legacy entry URLs. An offline single-file export may be offered separately if requested, with its limitations stated.
+
+## Responsive layout and Safari
+
+Scope fixed/sticky drawer CSS to a dedicated selector such as nav#toc, not all nav landmarks. Audit CSS specificity and computed styles at each breakpoint: chapter navigation must stay in normal flow even if another rule restores display:flex. Check drawer/backdrop stacking, actual header height, independently scrollable contents, focus return, Escape, outside dismissal, safe-area insets, dynamic toolbar heights and viewport-unit fallbacks. Avoid locking page scrolling permanently after resize or orientation change. Test plots according to available container width; locally scroll wide equations/tables. Ensure touch targets, keyboard interaction, contrast, labels and reduced motion.
+
+## Progressive mathematics
+
+Render the visible and nearby math first, using a bounded queue and one typesetting operation at a time; prioritize explicit anchor navigation and expanded proofs. Preserve the original TeX, macros, stable IDs, numbering, reference semantics and copy controls. Do not assume independent MathJax batches are safe when labels, automatic numbering or cross-references depend on global order; resolve these at build time or use a verified equivalent. Avoid duplicate work, race conditions, raw-TeX overflow and disruptive scroll shifts. Support print/full rendering and accessible mathematical content. Deferred SVGs can accumulate over a long session; measure that growth and choose page boundaries or safe disposal if needed.
+
+## Figures, canvas and computation
+
+- Reserve layout space before initialization; show a meaningful lightweight static/text alternative. Initialize only near the viewport or on explicit request. Register observers once; coalesce redraws and avoid document-wide resize/disclosure redraws.
+- Limit display DPR and backing-store dimensions on constrained devices based on measurements. Estimated RGBA memory is width × height × 4 bytes per backing store (physical pixels), excluding GPU/compositor and other overhead. Release off-screen backing stores where safe and redraw from retained model state. Never reduce scientific discretization, sample size, precision or reported accuracy silently to improve display performance.
+- Default to no autoplay. Pause off-screen/background playback and polling; bound concurrent animation loops. Respect reduced motion. Restore the selected frame, settings and meaningful interaction state without duplicated listeners.
+- Start workers and expensive jobs on demand; cap concurrency, cache sizes and snapshot histories. Cancel stale requests, terminate completed/obsolete workers, release buffers, handle errors and distinguish persistent solver state from finite jobs. Chunk long main-thread jobs and yield between chunks; do not change seeds, sample counts or accumulation semantics without scientific validation.
+- Teardown observers, timers, event handlers and detached nodes when disposing a figure or section. Keep lifecycle idempotent. Test rapid parameter changes and revisit behavior. Preserve algorithms, numerical invariants and reference outputs; compare hashes or tolerance-based benchmarks as appropriate.
+
+## Evidence and acceptance
+
+Measure baseline and candidate on the same browser/device, viewport, DPR, network/CPU conditions, cache policy, and scripted navigation; repeat runs and report spread where possible. Record load/DOM-ready, first readable content and first usable figure, initial/peak rendered math and DOM count, initialized canvases and estimated backing stores, live workers/loops, long tasks, JS heap if available, and retained memory after repeated visits and a full reading session. Heap and backing-store estimates are not total browser process memory. Record deferred initialization cost and tradeoffs.
+
+Test actual HTTP/HTTPS output and hosted subpath, not just injected markup. Cover Chromium, Firefox and WebKit where available; distinguish desktop WebKit, responsive emulation and physical iOS Safari. Use widths such as 320, 375, 390, 430, 768, 1024 and 1440 CSS px. Test cold reload, direct late anchors, search, drawer/backdrop, previous/next links, history, proof expansion, copy, touch, resize/orientation, background/foreground, rapid scrolling, repeated visits, all sections and representative expensive simulations. Inspect computed positioning and screenshots. Confirm scientific results match baseline. Require no reproducible crashes, blocking overlays, lost content, missing assets or uncaught errors in supported environments. A crash report is evidence of failure, not proof of a particular cause; investigate memory/main-thread pressure and browser-specific behavior separately.
+
+For physical iPhone acceptance, record device/iOS/browser versions and build URL, test Safari and a relevant in-app browser, cold loads, toolbar transitions, portrait/landscape, deep links, drawer, long reading session, simulations and backgrounding. If device access is unavailable, explicitly mark physical-device verification NOT RUN and provide these steps to the owner; do not claim Safari stability from Chromium alone. If deferred single-page rendering still crashes or grows unacceptably, prototype page splitting with measured comparison before release.
+
+## Deployment reliability
+
+Verify clean build and exact published directory, including hidden files when needed, asset paths under the repository prefix and external references. GitHub Pages branch publishing supports root or root-level docs; a nested output directory needs a configured Actions artifact path or another supported layout. Keep workflow permissions minimal and use supported action versions verified against official documentation when implementing. Check actual workflow conclusion and deployed commit/URL; a merge is not proof of publication. For artifact-not-found after successful upload, inspect logs and artifact metadata, distinguish transient availability from wrong artifact names, paths or permissions, and use bounded readiness polling/retry or a documented short delay only when supported by evidence. Avoid repeated blind reruns. Verify the live page and report unresolved deployment failures separately from site bugs. Do not publish or merge without authorization.
 
 ---
 
@@ -300,7 +349,14 @@ Record test name, command/environment, expected result, observed result and PASS
 
 State exactly what remains unverified. No implementation in a review-only task.
 
+## Mobile and performance evidence
 
+- Baseline/candidate commits, device/browser/version, viewport, DPR, cache/network/CPU conditions and repetitions:
+- Confirmed causes vs suspected causes (include exact logs/computed styles):
+- Load, first readable/usable, DOM/math, canvas allocation estimate, workers/loops, long tasks, heap and repeated/full-session growth:
+- Scientific regression and deep-link preservation:
+- Physical iPhone Safari / in-app browser: PASS / FAIL / NOT RUN; device and steps:
+- Hosted URL, deployed commit, workflow conclusion and remaining blockers:
 
 ---
 
@@ -325,7 +381,13 @@ State exactly what remains unverified. No implementation in a review-only task.
 - Browser test cases:
 - Limitations:
 
+## Runtime lifecycle
 
+- Initialization trigger / placeholder:
+- Display DPR / backing-store budget (distinct from solver resolution):
+- Off-screen/background pause, resize and disposal:
+- Worker concurrency, cancellation, cache limits and state restoration:
+- Revisit, orientation and scientific regression tests:
 
 ---
 
@@ -354,7 +416,14 @@ State exactly what remains unverified. No implementation in a review-only task.
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
+## Mobile and runtime contract
 
+- Supported devices / browsers / physical device access:
+- Estimated math, DOM, canvas, data and worker workload:
+- Startup, responsiveness and memory budgets / measurement method:
+- Publication architecture and alternative if budgets fail:
+- Deep-link and search preservation strategy:
+- Mobile acceptance and hosted deployment gate:
 
 ---
 
@@ -370,7 +439,7 @@ Do not: [unapproved research claims, unrelated redesign, next chapter, deploymen
 
 Before editing, inspect the actual base and relevant sources. Record a preservation baseline. Implement the approved changes, test the actual output, compare with the baseline and document any intentional differences. Report actual test results, failures, untested cases and remaining limitations. Deliver the updated artifact and clear next steps. Keep the prior version intact unless explicitly instructed otherwise.
 
-
+For mobile/performance revisions, read the mobile stability guide, record a comparable baseline, distinguish confirmed causes from hypotheses, preserve scientific results and test repeated visits, direct anchors and real devices where available. Report resource measurements and any unverified iOS behavior. Do not claim deployment success until the workflow and hosted output are verified.
 
 ---
 
@@ -391,8 +460,6 @@ Before editing, inspect the actual base and relevant sources. Record a preservat
 ## References and exclusions
 
 Record verified bibliographic metadata, public links, link-test status, removed sources and affected citations. Do not include private local paths in the published article.
-
-
 
 ## Execution instruction
 

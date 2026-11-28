@@ -22,6 +22,7 @@ Use `templates/project-brief.md` and `templates/source-ledger.md` when starting 
 - Prefer concise, natural academic prose. Remove version labels, repeated meta instructions, AI-style filler, redundant badges and decorative cards from the public article. Keep necessary scientific qualifications.
 - Every interactive figure must answer a specific question and state what it represents. Do not use a schematic as simulated data. Preserve units, axes, normalization, comparisons, uncertainty and the numerical model.
 - Existing mathematics, sources, functionality and user-approved design must remain intact during a targeted revision unless the user authorizes changes.
+- Design for real mobile stability from the first architecture decision: scope navigation styles, budget live math/DOM/canvas/worker resources, defer heavy work and verify repeated navigation. Responsive Chromium tests alone do not establish iOS Safari stability.
 - Report only tests actually run, their environment, results and outstanding limitations. Do not claim formal proof certification or comprehensive accessibility based on a small test.
 
 ## 3. Work in stages
@@ -46,6 +47,7 @@ Read `references/workflow.md` for detailed phase gates and deliverables. In guid
 | Review equations, proofs, empirical claims and literature | `references/scientific-rigor.md` |
 | Design or verify figures, simulations and numerical experiments | `references/interactive-visualization.md` |
 | Improve pedagogy, prose, typography, navigation and mobile UX | `references/editorial-design.md` |
+| Plan or audit mobile stability, rendering and resource lifecycle | `references/mobile-stability.md` |
 | Refactor, build, deploy, test and package | `references/engineering-and-release.md` |
 
 Use `templates/audit-report.md` to record findings, `templates/figure-spec.md` for figure contracts and `templates/revision-prompt.md` for a targeted revision. Read references selectively; do not mechanically repeat their checklists in the visible website.
@@ -53,5 +55,7 @@ Use `templates/audit-report.md` to record findings, `templates/figure-spec.md` f
 ## 5. Deliverables and definition of done
 
 Deliver working artifacts, not just code pasted in chat, when implementation is requested and file tools are available. Prefer modular static source with a reproducible build, preview instructions, public output directory, bibliography, data provenance, tests and a clear edit map. A standalone HTML export is optional when requested; preserve a maintainable source of truth. Do not upload or deploy without explicit authorization.
+
+Apply the mobile stability guide before the vertical slice and again before release; record actual physical-device tests or mark them pending. Require measured performance and a working hosted deployment when publication is authorized.
 
 A release candidate is ready only when source correspondence, mathematical/scientific scope, reading order, figures, internal links, desktop/tablet/mobile layout, keyboard use, reproduction and build are checked to the extent supported by the environment. Any unverified requirement stays explicitly pending. Use the included `scripts/validate_site.py` for basic static checks if appropriate; it is not a browser or scientific verifier.

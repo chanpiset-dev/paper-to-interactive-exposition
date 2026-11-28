@@ -23,3 +23,7 @@ Check actual rendered views at representative widths (e.g. 1440, 1024, 768, 390 
 ## Editorial review
 
 Read actual screenshots and the article in order. Identify concrete instances of premature concepts, missing motivation, redundant annotations, competing visual emphasis, excessive settings and tiny plots. Prioritize fixes with evidence and preserve design decisions already approved. Do not redesign simply to make another version look different.
+
+## Mobile stability beyond responsive styling
+
+Scope drawer-specific selectors to the contents landmark (e.g. `nav#toc`); previous/next landmarks remain in normal flow. Inspect computed styles, not just CSS, across breakpoints. Test safe areas, sticky-header offsets, dynamic browser toolbars, orientation, backdrop dismissal and focus restoration on Safari/WebKit when available. See `mobile-stability.md`; viewport screenshots alone are insufficient.

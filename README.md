@@ -39,12 +39,13 @@ ZIPを展開し、ルートのファイルと `skills/` をリポジトリに保
 ```text
 paper-to-interactive-exposition/
 ├── README.md
+├── FIRST_PROMPT.md               # 制作開始時の短い指示
 ├── MASTER_PROMPT.md              # 1ファイルで利用できる完全版
 ├── EXAMPLES.md                   # 論文タイプ別・工程別の実行指示例
 ├── VERIFICATION.md
 └── skills/paper-to-interactive-exposition/
     ├── SKILL.md                  # エージェント向け入口
-    ├── references/               # 5分野の詳しい指針
+    ├── references/               # 6分野の詳しい指針
     ├── templates/                # 設計・出典・図・監査・修正指示の雛形
     └── scripts/validate_site.py  # 静的HTML検査
 ```
@@ -79,3 +80,7 @@ python3 skills/paper-to-interactive-exposition/scripts/validate_site.py path/to/
 ```
 
 重複ID、一部のローカルHTMLリンク・アセット参照・アンカーを検査します。数式の正確性、JavaScriptで生成されるリンク、CSS URL、外部URL、ブラウザ描画やアクセシビリティは別途検証が必要です。
+
+## モバイル安定性（必須）
+
+長い論文では、ソースを分割するだけではブラウザのメモリ負荷は減りません。設計段階から数式の段階描画、図の遅延初期化、Canvas・Workerのリソース管理、章別ページの選択肢を検討します。`skills/paper-to-interactive-exposition/references/mobile-stability.md` に具体的な設計・計測・実機検証手順をまとめています。Chromiumのモバイル表示と実機iOS Safariの確認は区別し、未実施の検証は明示します。GitHub Pagesの公開結果も別途確認します。

@@ -21,3 +21,7 @@ Use accessible labels, keyboard-operable controls, focus indication, textual num
 ## Test cases per figure
 
 Default load; reset; minimum/maximum/invalid inputs; playback pause and scrub; keyboard and touch; resize; hidden/expanded sections; mathematical invariants; identical-case comparison; error/failure behavior; performance; reference data reproducibility. Run relevant cases, log actual results and mark skipped tests. Avoid claiming all combinations were tested when only representative cases were checked.
+
+## Resource lifecycle contract
+
+Each costly figure must document lazy initialization, bounded display DPR/backing-store memory, resize coalescing, playback suspension, worker cancellation/termination, cache limits, disposal and restoration. Test returning to the figure repeatedly and backgrounding during computation. Distinguish display resolution from scientific resolution; retain seeds and numerical semantics. See `mobile-stability.md` for benchmarks and device checks.

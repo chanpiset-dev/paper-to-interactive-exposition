@@ -18,3 +18,11 @@
 - Scientific validation cases, tolerances:
 - Browser test cases:
 - Limitations:
+
+## Runtime lifecycle
+
+- Initialization trigger / placeholder:
+- Display DPR / backing-store budget (distinct from solver resolution):
+- Off-screen/background pause, resize and disposal:
+- Worker concurrency, cancellation, cache limits and state restoration:
+- Revisit, orientation and scientific regression tests:

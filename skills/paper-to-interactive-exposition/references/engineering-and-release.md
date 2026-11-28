@@ -44,3 +44,7 @@ Measure on a consistent environment: startup, math typesetting, first useful ren
 5. Release: README with edit map, build/preview/test commands, dependencies, attribution, limitations, publication instructions; ZIP integrity, clean extraction and rerun. Provide actual artifact links only when created/verified. Do not push, share or deploy without explicit permission.
 
 Record test name, command/environment, expected result, observed result and PASS/FAIL/NOT RUN. If browser unavailable, say so and provide a reproducible test plan rather than asserting rendering success. Treat performance and accessibility as measured evidence, not labels.
+
+## Runtime architecture and mobile release gate
+
+Read `mobile-stability.md` before choosing a page architecture or changing performance-sensitive code. Modular authoring is not runtime virtualization. Record budgets, baseline/candidate measurements and architecture tradeoffs. Test actual HTTPS deployment under its repository prefix, inspect workflow logs and deployed revision, and separate artifact availability failures from website defects. Require explicit physical-device evidence before claiming iOS crash resolution.

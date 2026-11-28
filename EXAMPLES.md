@@ -25,3 +25,7 @@ Use these with `MASTER_PROMPT.md` or the skill. Replace bracketed fields with yo
 ## GitHub refactor
 
 > Refactor the existing standalone HTML into independently maintainable chapter/section files, shared styles and scripts, data, workers and a reproducible static build. Preserve reading experience, IDs, deep links, citations and scientific algorithms. Deliver ZIP including editable source, generated public site, README, and validation tools. Do not upload to GitHub without authorization.
+
+## Mobile stability audit and repair
+
+> Investigate the existing article on mobile, including iOS Safari and in-app browsers. Reproduce overlays using computed CSS, profile math, DOM, canvas and worker resources, and distinguish confirmed causes from suspected crash mechanisms. Compare deferred single-document rendering with chapter pages. Preserve all scientific content and algorithms, benchmark comparable before/after runs, verify navigation and real-device behavior where available, and report NOT RUN checks. Work on a review branch; do not deploy without authorization.
