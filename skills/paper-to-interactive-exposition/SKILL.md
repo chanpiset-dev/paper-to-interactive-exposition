@@ -23,6 +23,7 @@ Use `templates/project-brief.md` and `templates/source-ledger.md` when starting 
 - Every interactive figure must answer a specific question and state what it represents. Do not use a schematic as simulated data. Preserve units, axes, normalization, comparisons, uncertainty and the numerical model.
 - Existing mathematics, sources, functionality and user-approved design must remain intact during a targeted revision unless the user authorizes changes.
 - Design for real mobile stability from the first architecture decision: scope navigation styles, budget live math/DOM/canvas/worker resources, defer heavy work and verify repeated navigation. Responsive Chromium tests alone do not establish iOS Safari stability.
+- Use natural mathematical exposition: complete visible statements, separately identifiable proofs, compact assumptions where appropriate, consistent inline/display notation and no unexplained raw TeX; use the dedicated mathematical-exposition guide.
 - Report only tests actually run, their environment, results and outstanding limitations. Do not claim formal proof certification or comprehensive accessibility based on a small test.
 
 ## 3. Work in stages
@@ -45,6 +46,7 @@ Read `references/workflow.md` for detailed phase gates and deliverables. In guid
 |---|---|
 | Plan, implement or revise a project | `references/workflow.md` |
 | Review equations, proofs, empirical claims and literature | `references/scientific-rigor.md` |
+| Refine theorem/proof presentation, assumptions, notation and mathematical rendering | `references/mathematical-exposition.md` |
 | Design or verify figures, simulations and numerical experiments | `references/interactive-visualization.md` |
 | Improve pedagogy, prose, typography, navigation and mobile UX | `references/editorial-design.md` |
 | Plan or audit mobile stability, rendering and resource lifecycle | `references/mobile-stability.md` |
@@ -57,5 +59,7 @@ Use `templates/audit-report.md` to record findings, `templates/figure-spec.md` f
 Deliver working artifacts, not just code pasted in chat, when implementation is requested and file tools are available. Prefer modular static source with a reproducible build, preview instructions, public output directory, bibliography, data provenance, tests and a clear edit map. A standalone HTML export is optional when requested; preserve a maintainable source of truth. Do not upload or deploy without explicit authorization.
 
 Apply the mobile stability guide before the vertical slice and again before release; record actual physical-device tests or mark them pending. Require measured performance and a working hosted deployment when publication is authorized.
+
+For mathematics-heavy projects, perform a full statement/proof structure and mathematical rendering audit, including expanded proofs and direct links, while preserving progressive rendering and mobile stability. A raw TeX rendering bug is not a reason to fall back to eager document-wide rendering.
 
 A release candidate is ready only when source correspondence, mathematical/scientific scope, reading order, figures, internal links, desktop/tablet/mobile layout, keyboard use, reproduction and build are checked to the extent supported by the environment. Any unverified requirement stays explicitly pending. Use the included `scripts/validate_site.py` for basic static checks if appropriate; it is not a browser or scientific verifier.

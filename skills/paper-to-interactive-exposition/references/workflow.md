@@ -55,3 +55,7 @@ Deliver ZIP or repository patch plus README, source map, build commands, data pr
 ## Cross-phase mobile stability gate
 
 In phases 0–1 record target devices and resource budgets; in phases 3–4 estimate figure allocation and choose publication architecture using `mobile-stability.md`. In phase 5 test a representative heavy slice at phone/tablet widths and WebKit if available; in phase 6 measure cumulative growth as sections are added. In phases 7–9 run the mobile acceptance matrix, scientific regression and hosted deployment checks. Treat reproducible crashes, blocking overlays and content loss as P0. Physical iPhone tests unavailable to the agent remain explicitly pending, not passed.
+
+## Cross-phase mathematical exposition gate
+
+During phases 1–2 inventory principal results, proof dependencies, source notation and supplemental prerequisite results. Use `mathematical-exposition.md` to select a natural, not mechanical, statement/proof style before the vertical slice. Phase 5 must render both inline and display math within prose, theorem blocks and a closed/reopened proof. Phase 6 should preserve a separate visible statement and a complete, independently reachable proof for each formal result. Phase 7 must audit every section/appendix for vague or overlong arguments, short hypotheses unnecessarily enumerated, raw TeX, nested rendering and proof disclosure semantics. Phase 8–9 must verify all math by scrolling the built site and waiting for progressive rendering, not by merely checking source delimiters.

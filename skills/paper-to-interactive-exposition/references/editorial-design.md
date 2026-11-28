@@ -27,3 +27,7 @@ Read actual screenshots and the article in order. Identify concrete instances of
 ## Mobile stability beyond responsive styling
 
 Scope drawer-specific selectors to the contents landmark (e.g. `nav#toc`); previous/next landmarks remain in normal flow. Inspect computed styles, not just CSS, across breakpoints. Test safe areas, sticky-header offsets, dynamic browser toolbars, orientation, backdrop dismissal and focus restoration on Safari/WebKit when available. See `mobile-stability.md`; viewport screenshots alone are insufficient.
+
+## Mathematical textbook voice and proof hierarchy
+
+Use `mathematical-exposition.md` for formal mathematical content. Prefer one sentence for short conjugacy, function-space and parameter assumptions instead of a three-item roman-numbered list. Keep major conclusions and theorem hypotheses visible, with proofs separately structured and expandable when that helps reading. Avoid forcing identical colored blocks for every result. Choose inline math for short conditions and display math for conclusions and substantive derivations. Fix raw TeX rendering before treating screenshots as typographic approval.

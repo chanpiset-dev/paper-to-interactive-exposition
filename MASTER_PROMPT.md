@@ -23,6 +23,7 @@ Use `templates/project-brief.md` and `templates/source-ledger.md` when starting 
 - Every interactive figure must answer a specific question and state what it represents. Do not use a schematic as simulated data. Preserve units, axes, normalization, comparisons, uncertainty and the numerical model.
 - Existing mathematics, sources, functionality and user-approved design must remain intact during a targeted revision unless the user authorizes changes.
 - Design for real mobile stability from the first architecture decision: scope navigation styles, budget live math/DOM/canvas/worker resources, defer heavy work and verify repeated navigation. Responsive Chromium tests alone do not establish iOS Safari stability.
+- Use natural mathematical exposition: complete visible statements, separately identifiable proofs, compact assumptions where appropriate, consistent inline/display notation and no unexplained raw TeX; use the dedicated mathematical-exposition guide.
 - Report only tests actually run, their environment, results and outstanding limitations. Do not claim formal proof certification or comprehensive accessibility based on a small test.
 
 ## 3. Work in stages
@@ -45,6 +46,7 @@ Read `references/workflow.md` for detailed phase gates and deliverables. In guid
 |---|---|
 | Plan, implement or revise a project | `references/workflow.md` |
 | Review equations, proofs, empirical claims and literature | `references/scientific-rigor.md` |
+| Refine theorem/proof presentation, assumptions, notation and mathematical rendering | `references/mathematical-exposition.md` |
 | Design or verify figures, simulations and numerical experiments | `references/interactive-visualization.md` |
 | Improve pedagogy, prose, typography, navigation and mobile UX | `references/editorial-design.md` |
 | Plan or audit mobile stability, rendering and resource lifecycle | `references/mobile-stability.md` |
@@ -57,6 +59,8 @@ Use `templates/audit-report.md` to record findings, `templates/figure-spec.md` f
 Deliver working artifacts, not just code pasted in chat, when implementation is requested and file tools are available. Prefer modular static source with a reproducible build, preview instructions, public output directory, bibliography, data provenance, tests and a clear edit map. A standalone HTML export is optional when requested; preserve a maintainable source of truth. Do not upload or deploy without explicit authorization.
 
 Apply the mobile stability guide before the vertical slice and again before release; record actual physical-device tests or mark them pending. Require measured performance and a working hosted deployment when publication is authorized.
+
+For mathematics-heavy projects, perform a full statement/proof structure and mathematical rendering audit, including expanded proofs and direct links, while preserving progressive rendering and mobile stability. A raw TeX rendering bug is not a reason to fall back to eager document-wide rendering.
 
 A release candidate is ready only when source correspondence, mathematical/scientific scope, reading order, figures, internal links, desktop/tablet/mobile layout, keyboard use, reproduction and build are checked to the extent supported by the environment. Any unverified requirement stays explicitly pending. Use the included `scripts/validate_site.py` for basic static checks if appropriate; it is not a browser or scientific verifier.
 
@@ -120,6 +124,10 @@ Deliver ZIP or repository patch plus README, source map, build commands, data pr
 
 In phases 0–1 record target devices and resource budgets; in phases 3–4 estimate figure allocation and choose publication architecture using `mobile-stability.md`. In phase 5 test a representative heavy slice at phone/tablet widths and WebKit if available; in phase 6 measure cumulative growth as sections are added. In phases 7–9 run the mobile acceptance matrix, scientific regression and hosted deployment checks. Treat reproducible crashes, blocking overlays and content loss as P0. Physical iPhone tests unavailable to the agent remain explicitly pending, not passed.
 
+## Cross-phase mathematical exposition gate
+
+During phases 1–2 inventory principal results, proof dependencies, source notation and supplemental prerequisite results. Use `mathematical-exposition.md` to select a natural, not mechanical, statement/proof style before the vertical slice. Phase 5 must render both inline and display math within prose, theorem blocks and a closed/reopened proof. Phase 6 should preserve a separate visible statement and a complete, independently reachable proof for each formal result. Phase 7 must audit every section/appendix for vague or overlong arguments, short hypotheses unnecessarily enumerated, raw TeX, nested rendering and proof disclosure semantics. Phase 8–9 must verify all math by scrolling the built site and waiting for progressive rendering, not by merely checking source delimiters.
+
 ---
 
 # Scientific rigor and source correspondence
@@ -156,6 +164,70 @@ Read exact supplied sources; cite their actual titles/authors/year and publicati
 ## Scientific review checklist
 
 For every result: identify statement, prerequisites, evidence or proof, edge cases, limitations and dependencies. Classify as supported, conditional, unclear, contradicted, or unverified. For every discrepancy report exact location, why it matters, evidence, proposed correction and whether the correction alters a source claim. Never resolve contradictory manuscripts silently. For publication, explain that source review, numerical reproduction and peer review are different activities.
+
+## Complete statements and distinct proof obligations
+
+Use `mathematical-exposition.md` to distinguish statements, complete proofs, proof sketches, remarks and applications. Auditing an appendix is a mathematical task, not only a styling task. Verify every hypothesis, nontrivial inference and cited standard result; do not silently bridge research proof gaps by plausible text. A proof placed in `details` must remain complete and verifiable, while the visible statement retains its full scope. Differentiate correction of presentation from correction of a mathematical claim and record both.
+
+---
+
+# Mathematical exposition and proof presentation
+
+## Purpose and scope
+
+Use for mathematically dense papers, theorems, proofs, mathematical appendices, equation-heavy captions or repairs to mathematical rendering. Adapt depth to the target reader. A professional mathematical article favors precise statements, economical prose and transparent proofs—not maximum enumeration, maximum display math or mechanical theorem boxes. The same principles can be adapted to formal statistics and theoretical computer science; do not impose them on empirical sections where claims are supported by data rather than proofs.
+
+## Statement, proof and application
+
+- Give a formal theorem, lemma, proposition or corollary an identifiable, complete statement with all necessary hypotheses, quantifiers, domain, regularity, parameter range, conclusion and endpoint qualifications **visible without opening anything**. Preserve stable IDs/numbering and primary-source attribution.
+- Separate proof reasoning from the statement; a proof may be visible when short and essential or individually expandable when lengthy, standard/prerequisite or technical. Never hide essential hypotheses or conclusions.
+- Label **Proof**, **Proof sketch**, **Proof idea** and **Derivation** accurately. A complete proof must justify every nontrivial implication and limiting step; do not relabel an incomplete outline as a proof. If a gap is found, flag it and do not silently assert a repair.
+- Keep the principal proof roadmap visible; link later or earlier proofs from the theorem. Place brief specific applications and remarks after the result rather than embedding them in the formal statement. Cite precise chapters, propositions or equations rather than "used throughout".
+- Theorem, definition, remark and example hierarchy should mostly be typographic. Avoid repetitive colored cards, boxed minor identities and artificial labels like "Assumptions" or "Conclusion" on every small result.
+- For appendices, present standard results as reusable precise references, with short proof or expandable complete proof where useful; avoid a running essay that mixes statement, proof and application in a single paragraph.
+
+## Natural assumptions and formula placement
+
+Prefer compact prose for several short, related hypotheses. Example (in source HTML): `Let \\(p,q>1\\) satisfy \\(p^{-1}+q^{-1}=1\\). If \\(f\\in L^p\\) and \\(g\\in L^q\\), then ...` rather than three separate roman-numbered lines. Enumerate substantial independent hypotheses, alternatives, reusable conditions or assumptions referred to individually. Do not force enumeration to count conditions.
+
+Use inline mathematics for variables, elementary conditions and brief expressions; display principal conclusions, governing equations, substantive identities, integral formulas, significant estimates and multi-step deductions. Align a calculation only when its progression needs explanation. Do not split a natural sentence into many displays or pack a technical multi-step proof into dense inline TeX.
+
+For a differential Grönwall statement, natural prose can name the assumptions, then display the differential inequality and the final estimate. Put the integrating-factor calculation in a separate **Proof** section. For a Hölder statement, a single sentence can state conjugate exponents and function-space membership, followed by the displayed conclusion. These are editorial examples, not authority to change a source theorem.
+
+## Mathematical notation and source editing
+
+Use the project's supported MathJax/KaTeX delimiters consistently (for example `\\(...\\)` for inline and `\\[...\\]` for display). Every mathematical variable in prose, theorem headings and mathematical captions should be properly typeset when the target supports it. Use `\\(L^q\\)`, not Unicode superscript substitutes or plain `L^q` in mathematical prose. Preserve original definitions, spelling of symbols, normalizations, macro conventions and equation tags. Canvas labels, plain-native selects, program code and accessibility text may need another safe representation; **do not insert unsupported LaTeX blindly**. Differentiate code examples or literal source from typesetting failures. Never do indiscriminate regex replacements over HTML, JavaScript, attributes, bibliography or existing TeX.
+
+Audit each statement, proof and appendix for undefined symbols, missing mathematical structure, inconsistent notation, vague transitions, over-enumerated short conditions, excessive text and the exact status of auxiliary claims. When a sentence says "by standard arguments" or "the estimate follows", identify which argument or estimate and show or link it if a target reader genuinely needs it. Retain appropriate intuition, cautions and meaningful qualifications rather than optimizing for shortness alone.
+
+## Progressive mathematical rendering: reliability first
+
+Visible **raw TeX** is a P0 defect when math was expected to render; a rendered display equation does not prove adjacent inline formulas were processed. Reproduce at the precise anchor, viewport and scroll/expand sequence before changing source. Investigate source escaping and HTML parsing, MathJax/KaTeX configuration, text-node discovery, queue scheduling, root containment, nested DOM, IntersectionObserver root observation, render/unobserve races, and deferred/hidden proof nodes. A hidden or collapsed proof can be rendered on expansion; an explicit deep link must open ancestors and prioritize math inside. Check dynamically inserted navigation, tables, captions and search labels where mathematical notation is supported.
+
+Preserve a bounded progressive math queue: avoid eager full-document conversion merely to hide unrendered TeX. Ensure no overlapping math jobs, missed inline segments, duplicate typesetting, stale roots or equation-reference numbering regressions. Make rendering idempotent for revisit and repeated disclosure; retain original TeX for copy controls. Ensure deep-link scroll restoration, print/full rendering, focus and accessibility. A robust system distinguishes **not yet approached** from **visible but rendered incorrectly**; tests must synchronize on rendering completion, not assert success immediately after page load.
+
+## Expandable proofs and navigation
+
+Use semantic `<details><summary>Proof</summary>...</details>` (or an equivalently accessible control) for independently optional proofs. Keep each argument as a meaningful unit; avoid excessive nesting and avoid collapsing the entire main reasoning. The proof toggle must work by keyboard, pointer and touch; give it a visible focus state and accurate expanded semantics. Reopening must not leak observers, rerender already processed math or change equation numbers.
+
+Test links to equations, statements and proof steps inside closed disclosures: open ancestor details, queue visible math, restore the correct scroll offset, work on history navigation and preserve copy functionality. Print mode must include the intended complete proof content and mathematics, without silently hiding it. If proofs are mounted/unmounted rather than hidden, maintain stable anchors and an index.
+
+## Concrete before-and-after patterns
+
+### Grönwall
+Avoid a paragraph that interleaves hypotheses, a differential integrating-factor proof and its conclusion while showing raw `\\(y\\ge0\\)`. Prefer: "Let \\(y\\) be absolutely continuous on \\([0,T]\\), \\(g\\in L^1(0,T)\\) and \\(C\\in\\mathbb R\\). If \\(y'(t)\\le Cy(t)+g(t)\\) for almost every \\(t\\), then" followed by the displayed bound. Place multiplying by \\(e^{-Ct}\\) and integrating in a separate proof. In the browser, verify that **both** this inline math and the displayed formula have rendered.
+
+### Hölder
+Avoid a three-item roman-numbered list for \\(p,q>1\\), conjugacy and two function-space memberships. Prefer: "Let \\(p,q>1\\) satisfy \\(p^{-1}+q^{-1}=1\\). For \\(f\\in L^p(X,\\mu)\\) and \\(g\\in L^q(X,\\mu)\\), ..." then the displayed inequality. Keep proof separate and optionally expandable.
+
+### Convergence lemmas
+Do not put a monotone convergence assertion, its simple-function argument and an application to boundary regularization in the same `<dd>`. State \\(f_n\\uparrow f\\) and the integral conclusion in a visible result, then provide the simple-function proof in a distinct proof, then give a precise application link. Likewise separate Fatou's \\(g_m=\\inf_{n\\ge m}f_n\\) argument and dominated convergence's integrable majorant argument.
+
+## Source-preservation and test gate
+
+Start with the **exact current canonical source** and existing scientific audit, not just screenshots, filenames or previous code. Record result/assumption IDs, theorem numbering, math expressions (including original TeX), equation tags, links, bibliography, simulation algorithms, data and figures. Compare before/after and explain intentional reformatting. Do not introduce research results, silently fix proofs, shorten mathematical conditions, change scientific claims or discard content. Test the real built site over HTTP/HTTPS and at its deployed subpath.
+
+Check every chapter and appendix in a complete sweep; inspect mathematical prose, expanded and collapsed proofs, deep links, notation and rendered DOM. Test raw-TeX failures by scrolling actual sections into view and waiting for MathJax to finish, excluding deliberate code examples and hidden source stores. Test keyboard/touch proof toggles, print, search, copy, equation numbering, navigation, mobile overflow and repeat visits. Benchmark rendering/memory against the baseline on the same environment; keep the mobile-stability guide's requirements. Distinguish actual WebKit/iOS from Chromium emulation. Report PASS/FAIL/NOT RUN with evidence; static checks and a single screenshot do not certify all formulas or proofs.
 
 ---
 
@@ -219,6 +291,10 @@ Read actual screenshots and the article in order. Identify concrete instances of
 
 Scope drawer-specific selectors to the contents landmark (e.g. `nav#toc`); previous/next landmarks remain in normal flow. Inspect computed styles, not just CSS, across breakpoints. Test safe areas, sticky-header offsets, dynamic browser toolbars, orientation, backdrop dismissal and focus restoration on Safari/WebKit when available. See `mobile-stability.md`; viewport screenshots alone are insufficient.
 
+## Mathematical textbook voice and proof hierarchy
+
+Use `mathematical-exposition.md` for formal mathematical content. Prefer one sentence for short conjugacy, function-space and parameter assumptions instead of a three-item roman-numbered list. Keep major conclusions and theorem hypotheses visible, with proofs separately structured and expandable when that helps reading. Avoid forcing identical colored blocks for every result. Choose inline math for short conditions and display math for conclusions and substantive derivations. Fix raw TeX rendering before treating screenshots as typographic approval.
+
 ---
 
 # Engineering, testing and release
@@ -272,6 +348,10 @@ Record test name, command/environment, expected result, observed result and PASS
 
 Read `mobile-stability.md` before choosing a page architecture or changing performance-sensitive code. Modular authoring is not runtime virtualization. Record budgets, baseline/candidate measurements and architecture tradeoffs. Test actual HTTPS deployment under its repository prefix, inspect workflow logs and deployed revision, and separate artifact availability failures from website defects. Require explicit physical-device evidence before claiming iOS crash resolution.
 
+## Progressive mathematical rendering acceptance
+
+For math-heavy pages follow `mathematical-exposition.md` and `mobile-stability.md` together. A display formula successfully rendered next to raw inline `\\(...\\)` is a release-blocking failure. Test mathematical content in paragraph text, lists, theorem statements, tables and collapsed disclosures across all sections. Wait for rendering completion after scroll or expansion, test deep links into proofs, re-expansion, copy and print. Investigate scheduler and root discovery before modifying mathematical text. Keep bounded rendering, retained TeX and stable numbering; record source-to-rendered preservation and performance separately.
+
 ---
 
 # Mobile stability and performance
@@ -311,6 +391,10 @@ For physical iPhone acceptance, record device/iOS/browser versions and build URL
 ## Deployment reliability
 
 Verify clean build and exact published directory, including hidden files when needed, asset paths under the repository prefix and external references. GitHub Pages branch publishing supports root or root-level docs; a nested output directory needs a configured Actions artifact path or another supported layout. Keep workflow permissions minimal and use supported action versions verified against official documentation when implementing. Check actual workflow conclusion and deployed commit/URL; a merge is not proof of publication. For artifact-not-found after successful upload, inspect logs and artifact metadata, distinguish transient availability from wrong artifact names, paths or permissions, and use bounded readiness polling/retry or a documented short delay only when supported by evidence. Avoid repeated blind reruns. Verify the live page and report unresolved deployment failures separately from site bugs. Do not publish or merge without authorization.
+
+## Math and proof disclosure interactions
+
+Defer math inside closed proofs when possible, but guarantee inline and display math are typeset when revealed, with parent/child roots tracked correctly. Opening a deep link must reveal ancestor details and prioritize the target; repeated opening/closing must be idempotent. A visibility queue that handles `.eq` containers but misses inline text in `dd`, `p` or mixed prose is not correct. Check narrow viewport scroll reflow, print and memory accumulation when many proofs are expanded. See `mathematical-exposition.md`.
 
 ---
 
@@ -357,6 +441,16 @@ State exactly what remains unverified. No implementation in a review-only task.
 - Scientific regression and deep-link preservation:
 - Physical iPhone Safari / in-app browser: PASS / FAIL / NOT RUN; device and steps:
 - Hosted URL, deployed commit, workflow conclusion and remaining blockers:
+
+## Mathematical exposition and proof audit
+
+- Per-section result/assumption/proof ID inventory and source correspondence:
+- Example of natural compact hypotheses vs unnecessary enumeration:
+- Formal result with complete visible statement; proof/sketch status and disclosure behavior:
+- Raw inline or display TeX after in-viewport rendering: exact URL, browser, DOM location and reproduction steps:
+- Rendering root/queue/observer diagnosis (confirmed cause vs hypothesis):
+- Deep links into closed proofs, keyboard/touch, copy, print and equation numbering:
+- Before/after counts, content-preservation exceptions and full chapter/appendix coverage:
 
 ---
 
@@ -425,6 +519,14 @@ State exactly what remains unverified. No implementation in a review-only task.
 - Deep-link and search preservation strategy:
 - Mobile acceptance and hosted deployment gate:
 
+## Mathematical exposition contract (where applicable)
+
+- Required level of mathematical rigor and which foundational results are prerequisites:
+- Preferred formal statement/proof balance and whether optional proofs may be collapsed:
+- Mathematical notation and inline/display delimiter conventions:
+- Equation identifiers, theorem links, deep-link and print requirements:
+- Math rendering and proof disclosure test environment:
+
 ---
 
 # Targeted revision prompt
@@ -440,6 +542,8 @@ Do not: [unapproved research claims, unrelated redesign, next chapter, deploymen
 Before editing, inspect the actual base and relevant sources. Record a preservation baseline. Implement the approved changes, test the actual output, compare with the baseline and document any intentional differences. Report actual test results, failures, untested cases and remaining limitations. Deliver the updated artifact and clear next steps. Keep the prior version intact unless explicitly instructed otherwise.
 
 For mobile/performance revisions, read the mobile stability guide, record a comparable baseline, distinguish confirmed causes from hypotheses, preserve scientific results and test repeated visits, direct anchors and real devices where available. Report resource measurements and any unverified iOS behavior. Do not claim deployment success until the workflow and hosted output are verified.
+
+For mathematical-exposition revisions, read `references/mathematical-exposition.md`: separate complete visible formal statements from proof reasoning; use expandable proofs selectively; avoid numbered lists for short assumptions; make inline LaTeX reliable under progressive rendering. Record the exact raw-TeX reproduction, diagnose the root cause, and verify every chapter/appendix, links, print/copy and mobile regressions. Preserve research claims and provide a separate list of substantive proof gaps rather than silently fixing them.
 
 ---
 

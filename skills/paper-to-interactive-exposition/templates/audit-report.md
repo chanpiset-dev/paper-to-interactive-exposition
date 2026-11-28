@@ -41,3 +41,13 @@ State exactly what remains unverified. No implementation in a review-only task.
 - Scientific regression and deep-link preservation:
 - Physical iPhone Safari / in-app browser: PASS / FAIL / NOT RUN; device and steps:
 - Hosted URL, deployed commit, workflow conclusion and remaining blockers:
+
+## Mathematical exposition and proof audit
+
+- Per-section result/assumption/proof ID inventory and source correspondence:
+- Example of natural compact hypotheses vs unnecessary enumeration:
+- Formal result with complete visible statement; proof/sketch status and disclosure behavior:
+- Raw inline or display TeX after in-viewport rendering: exact URL, browser, DOM location and reproduction steps:
+- Rendering root/queue/observer diagnosis (confirmed cause vs hypothesis):
+- Deep links into closed proofs, keyboard/touch, copy, print and equation numbering:
+- Before/after counts, content-preservation exceptions and full chapter/appendix coverage:

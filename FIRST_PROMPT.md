@@ -13,6 +13,8 @@ Project configuration:
 
 Preserve mathematical and scientific accuracy, source correspondence, precise notation, reproducible visualizations and accessibility. Avoid unnecessary complexity, AI-style wording and decorative clutter.
 
+For mathematical content, follow natural textbook writing: concise related assumptions in prose, visible complete statements and separately identified optional proofs; distinguish derivations, sketches and formal proofs. Typeset every mathematical variable consistently and verify actual inline/display MathJax rendering in visible content and expanded proofs. Investigate raw TeX instead of reverting to eager rendering.
+
 Design for mobile stability from the start: budget DOM/math/canvas/worker resources, use bounded progressive rendering, scope navigation CSS, and evaluate separate chapter pages when needed. Verify actual browser performance, scientific results, deep links and hosted deployment; distinguish WebKit emulation from physical iOS Safari testing.
 
 Begin with source analysis and a detailed educational structure. Do not implement the website until the structure is approved.

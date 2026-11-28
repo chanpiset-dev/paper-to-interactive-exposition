@@ -48,3 +48,7 @@ Record test name, command/environment, expected result, observed result and PASS
 ## Runtime architecture and mobile release gate
 
 Read `mobile-stability.md` before choosing a page architecture or changing performance-sensitive code. Modular authoring is not runtime virtualization. Record budgets, baseline/candidate measurements and architecture tradeoffs. Test actual HTTPS deployment under its repository prefix, inspect workflow logs and deployed revision, and separate artifact availability failures from website defects. Require explicit physical-device evidence before claiming iOS crash resolution.
+
+## Progressive mathematical rendering acceptance
+
+For math-heavy pages follow `mathematical-exposition.md` and `mobile-stability.md` together. A display formula successfully rendered next to raw inline `\\(...\\)` is a release-blocking failure. Test mathematical content in paragraph text, lists, theorem statements, tables and collapsed disclosures across all sections. Wait for rendering completion after scroll or expansion, test deep links into proofs, re-expansion, copy and print. Investigate scheduler and root discovery before modifying mathematical text. Keep bounded rendering, retained TeX and stable numbering; record source-to-rendered preservation and performance separately.

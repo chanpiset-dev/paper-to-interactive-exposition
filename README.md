@@ -45,7 +45,7 @@ paper-to-interactive-exposition/
 ├── VERIFICATION.md
 └── skills/paper-to-interactive-exposition/
     ├── SKILL.md                  # エージェント向け入口
-    ├── references/               # 6分野の詳しい指針
+    ├── references/               # 7分野の詳しい指針
     ├── templates/                # 設計・出典・図・監査・修正指示の雛形
     └── scripts/validate_site.py  # 静的HTML検査
 ```
@@ -84,3 +84,7 @@ python3 skills/paper-to-interactive-exposition/scripts/validate_site.py path/to/
 ## モバイル安定性（必須）
 
 長い論文では、ソースを分割するだけではブラウザのメモリ負荷は減りません。設計段階から数式の段階描画、図の遅延初期化、Canvas・Workerのリソース管理、章別ページの選択肢を検討します。`skills/paper-to-interactive-exposition/references/mobile-stability.md` に具体的な設計・計測・実機検証手順をまとめています。Chromiumのモバイル表示と実機iOS Safariの確認は区別し、未実施の検証は明示します。GitHub Pagesの公開結果も別途確認します。
+
+## 数学的な文章・証明・数式表示の品質基準
+
+数学・理論研究では `skills/paper-to-interactive-exposition/references/mathematical-exposition.md` を使用します。定理の仮定・結論は常に読める状態にし、証明は別構造として必要に応じて個別に展開可能にします。簡単な仮定は無理に番号付きリストにせず、自然な数式入りの文章で記述します。インラインのLaTeXがそのまま表示される問題は、原稿を書き換えるだけでなくMathJaxの遅延描画処理を検証します。数式の動作は実際のブラウザで確認し、定理・証明・数値計算・モバイル性能を維持します。

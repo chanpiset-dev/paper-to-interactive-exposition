@@ -31,3 +31,11 @@
 - Publication architecture and alternative if budgets fail:
 - Deep-link and search preservation strategy:
 - Mobile acceptance and hosted deployment gate:
+
+## Mathematical exposition contract (where applicable)
+
+- Required level of mathematical rigor and which foundational results are prerequisites:
+- Preferred formal statement/proof balance and whether optional proofs may be collapsed:
+- Mathematical notation and inline/display delimiter conventions:
+- Equation identifiers, theorem links, deep-link and print requirements:
+- Math rendering and proof disclosure test environment:
