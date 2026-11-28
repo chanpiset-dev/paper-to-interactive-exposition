@@ -56,6 +56,34 @@ Start with the **exact current canonical source** and existing scientific audit,
 
 Check every chapter and appendix in a complete sweep; inspect mathematical prose, expanded and collapsed proofs, deep links, notation and rendered DOM. Test raw-TeX failures by scrolling actual sections into view and waiting for MathJax to finish, excluding deliberate code examples and hidden source stores. Test keyboard/touch proof toggles, print, search, copy, equation numbering, navigation, mobile overflow and repeat visits. Benchmark rendering/memory against the baseline on the same environment; keep the mobile-stability guide's requirements. Distinguish actual WebKit/iOS from Chromium emulation. Report PASS/FAIL/NOT RUN with evidence; static checks and a single screenshot do not certify all formulas or proofs.
 
+## Conceptual placement, dependency structure and non-duplicative proofs
+
+A passage can be **mathematically correct yet editorially misplaced**. In an independent structural pass, ask whether adjacent results belong to the same subject, whether their order follows logical prerequisites, and whether the reader can discover each result in the expected location. Avoid grouping unrelated theorems merely because the same later application uses them.
+
+Use a general pattern when appropriate: foundational integration and measurability in measure-theoretic preliminaries; normed-space completeness and abstract contraction in functional analysis; model-specific operator estimates and applications in the research chapter. This is an **example of a dependency principle**, not mandatory appendix numbering or a rule confined to PDEs. Reorganize only when the clarity gain outweighs changes to the user's established structure.
+
+### Cross-section proof ownership
+
+Give each nontrivial reusable abstract theorem one clear **canonical home**. A later chapter should cite that result and prove only its application-specific hypotheses and estimates. In particular, do not copy a full contraction proof into every weighted fixed-point application, nor repeat a generic integration-measurability proof in several operator sections. Conversely, do not remove model-specific estimates essential to establishing that the abstract theorem applies.
+
+Before moving content, record (a) its logical prerequisites, (b) where it is used, (c) the original stable anchors and numbered equations, and (d) all incoming links from chapters, glossary, catalogue, navigation and search. Keep existing fragment IDs on the relocated result whenever possible. Update section labels, headings and links consistently; verify direct URL fragments, back/forward navigation, search, proof expansion and print after relocation. Do not create duplicate IDs or silently break saved links. If retaining a lightweight forwarding note provides the safest navigation, make it concise and avoid duplicating the entire proof.
+
+### Precision without theorem inflation
+
+The *importance and reusability* of a fact—not its physical location—should determine whether it needs a named statement. Retain a compact derivation for a short application. For a general theorem, make the assumptions and conclusion readily visible and the nontrivial proof independently inspectable. If a correct proof already shows its decisive Cauchy, geometric-series or integration estimate, preserve it rather than lengthening it. A polished result has a clear purpose, a verifiable justification and no redundant narration.
+
+### Structural review questions
+
+- Do definitions and prerequisite theorems appear before their applications, or have dependable links?
+- Does one section silently mix logically unrelated results?
+- Does the same abstract proof appear in multiple places instead of having a canonical reference?
+- Are the problem-specific assumptions and inequalities still checked at each application?
+- Would relocation actually improve the learning sequence, or merely shuffle content?
+- Can the author move the statement without changing mathematical meaning, numbering, link targets or existing design?
+- Are proof disclosures individually accessible and are relocated links still functional on narrow mobile browsers?
+
+Classify the decision as **retain**, **relocate**, **cross-reference instead of repeat**, or **needs author review**. Record why the action improves reader understanding, not just that it changes a heading.
+
 ## Mathematical consistency and rigor pass
 
 Treat *proof readability* as a mathematical quality issue, not merely copyediting. A long paragraph may be grammatically clear while hiding several distinct proof obligations. Review the entire article, including appendices, instead of assuming previously edited sections are complete. For each consequential passage, identify its precise role and use the least formal structure that makes the mathematics inspectable.

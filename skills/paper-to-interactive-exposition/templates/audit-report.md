@@ -57,6 +57,19 @@ State exactly what remains unverified. No implementation in a review-only task.
 - Evidence that the rewrite reduced redundant prose without unnecessary formalism:
 - Browser/mobile checks for new proof disclosures, math overflow, deep linking, copy, search and print:
 
+## Conceptual organization and cross-reference audit
+
+| Result / section | Current location | Mathematically correct? | Proper conceptual home? | Duplicated elsewhere? | Decision: retain / relocate / cross-reference / review | Canonical proof and specialized application |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- Dependency order before/after and rationale for any move:
+- Stable IDs, equation numbers, inbound links, contents labels, bibliography and glossary impact:
+- Direct legacy fragments and browser history verified:
+- Duplicated abstract proofs removed without deleting research-specific estimates:
+- Independent proof disclosure, search, copy, print, keyboard/touch and mobile regression evidence:
+- Existing correct derivations deliberately retained without unnecessary expansion:
+
 ## Mathematical exposition and proof audit
 
 - Per-section result/assumption/proof ID inventory and source correspondence:
