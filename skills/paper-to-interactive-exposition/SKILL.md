@@ -32,6 +32,12 @@ Treat unexplained prose-heavy reasoning as a potential mathematical verification
 
 During reviews, distinguish **verified derivation**, **source-preserved research assertion**, **supplementary mathematical claim**, **numerical interpretation**, and **unverified proof gap**. A source-faithful rewrite is not independent certification of its research. Read `references/mathematical-exposition.md` and `references/scientific-rigor.md` for the detailed rubric. Record reviewed-but-unchanged sections alongside actual repairs.
 
+## Conceptual organization and proof reuse
+
+Beyond checking mathematical correctness, review whether sections group logically related concepts. Place foundational results where readers expect to find them and keep application-specific arguments near the research they support. Prefer one canonical proof for each reusable general result, with explicit cross-references from applications; avoid copying the same proof or moving indispensable application-specific estimates into an inaccessible appendix. Reorganize only when justified by reader dependency and maintenance benefit.
+
+Before any move, inventory the original stable IDs, equations, incoming links, table of contents and source correspondence. After moving, verify that old URL fragments, search, disclosures, copying, printing and navigation still work. A fully correct calculation should not be expanded merely for appearances. Read `references/mathematical-exposition.md` for detailed relocation and duplication checks.
+
 ## 3. Work in stages
 
 Read `references/workflow.md` for detailed phase gates and deliverables. In guided mode, stop after each requested review or approval gate. In end-to-end mode, proceed through the stages with internal checks; do not stop unnecessarily. If asked for a review only, do not edit. If asked to implement only a chapter, do not start the next one. If the user explicitly requests a finished project, deliver a useful artifact in the current run rather than promising later work.
