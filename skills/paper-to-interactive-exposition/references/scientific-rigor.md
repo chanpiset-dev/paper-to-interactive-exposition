@@ -33,6 +33,16 @@ Read exact supplied sources; cite their actual titles/authors/year and publicati
 
 For every result: identify statement, prerequisites, evidence or proof, edge cases, limitations and dependencies. Classify as supported, conditional, unclear, contradicted, or unverified. For every discrepancy report exact location, why it matters, evidence, proposed correction and whether the correction alters a source claim. Never resolve contradictory manuscripts silently. For publication, explain that source review, numerical reproduction and peer review are different activities.
 
+## Independent mathematical consistency audit
+
+A correct-looking final formula does not certify the argument that leads to it. In a dedicated rigor pass, review *each section and appendix* for unstated hypotheses, hidden intermediate steps, inconsistent recurring definitions and unsupported limit transitions. Classify every significant claim: source theorem, cited prerequisite, derived identity, proved supplementary result, conditional result, numerical/empirical claim, interpretation or open question. Mark sections inspected but unchanged, rather than only reporting revisions.
+
+For nontrivial algebra, present at least the decisive intermediate equality or inequality; verify constants, sign, indexing, normalization, parameter ranges and dimensions. For a limit, identify the exact convergence mode, measurability/integrability and compactness or domination requirement. For integration against a parameter, check product measurability and the conditions under which positive/negative parts and Fubini/Tonelli may be used. For random processes, distinguish conditional from unconditional independence, exact finite-dimensional laws from whole-path laws, and stochastic sampling error from discretization bias. For fixed-point theorems, check the geometric tail, completeness, and the scope of uniqueness.
+
+When a cited general theorem is a prerequisite, give its statement and applicable assumptions accurately; deriving a context-specific normalization is usually more valuable than a broad, incomplete textbook proof. Do not quietly replace a foundational research theorem to resolve a proof concern; document the precise issue and escalate research-altering corrections to author review.
+
+Distinct nontrivial proof obligations should be independently inspectable. Display claims with assumptions, keep essential estimates visible, and make lengthy proofs individually expandable if the host supports accessible disclosure. These requirements address mathematical substance, not ornamental theorem count.
+
 ## Complete statements and distinct proof obligations
 
 Use `mathematical-exposition.md` to distinguish statements, complete proofs, proof sketches, remarks and applications. Auditing an appendix is a mathematical task, not only a styling task. Verify every hypothesis, nontrivial inference and cited standard result; do not silently bridge research proof gaps by plausible text. A proof placed in `details` must remain complete and verifiable, while the visible statement retains its full scope. Differentiate correction of presentation from correction of a mathematical claim and record both.
