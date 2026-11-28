@@ -9,3 +9,7 @@
 ## Mobile stability guidance revision
 
 This documentation revision incorporates lessons from the heat-equation exposition's mobile performance audit. It adds design-time resource budgets, lifecycle and architecture guidance, and a physical-device/hosted-release checklist. These are requirements for future projects, not a claim that this instruction package has itself been tested on iOS or that its use guarantees crash-free sites.
+
+## Mathematical exposition guidance revision
+
+This is a prompt/skill-documentation change. The new mathematical-exposition guide specifies theorem/proof separation, natural assumptions, inline/display LaTeX, progressive-rendering failure investigation, expandable proof semantics and full browser regression. The guide and standalone master prompt are reviewed for content agreement; no paper transformation or browser testing has been executed as part of this documentation-only change. Do not infer an iOS, MathJax or theorem-correctness certification for a future generated website.

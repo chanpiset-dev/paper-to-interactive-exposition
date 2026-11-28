@@ -32,3 +32,7 @@ Read exact supplied sources; cite their actual titles/authors/year and publicati
 ## Scientific review checklist
 
 For every result: identify statement, prerequisites, evidence or proof, edge cases, limitations and dependencies. Classify as supported, conditional, unclear, contradicted, or unverified. For every discrepancy report exact location, why it matters, evidence, proposed correction and whether the correction alters a source claim. Never resolve contradictory manuscripts silently. For publication, explain that source review, numerical reproduction and peer review are different activities.
+
+## Complete statements and distinct proof obligations
+
+Use `mathematical-exposition.md` to distinguish statements, complete proofs, proof sketches, remarks and applications. Auditing an appendix is a mathematical task, not only a styling task. Verify every hypothesis, nontrivial inference and cited standard result; do not silently bridge research proof gaps by plausible text. A proof placed in `details` must remain complete and verifiable, while the visible statement retains its full scope. Differentiate correction of presentation from correction of a mathematical claim and record both.

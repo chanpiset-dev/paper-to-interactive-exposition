@@ -29,3 +29,7 @@ Use these with `MASTER_PROMPT.md` or the skill. Replace bracketed fields with yo
 ## Mobile stability audit and repair
 
 > Investigate the existing article on mobile, including iOS Safari and in-app browsers. Reproduce overlays using computed CSS, profile math, DOM, canvas and worker resources, and distinguish confirmed causes from suspected crash mechanisms. Compare deferred single-document rendering with chapter pages. Preserve all scientific content and algorithms, benchmark comparable before/after runs, verify navigation and real-device behavior where available, and report NOT RUN checks. Work on a review branch; do not deploy without authorization.
+
+## Mathematical readability and proof architecture
+
+> Audit a mathematical site or thesis exposition from its actual canonical source and browser output. Preserve all source results and identifiers, convert mixed statement/proof paragraphs into complete visible formal statements with optional individually expandable proofs, and keep short assumptions in natural prose rather than mechanically numbered lists. Diagnose raw inline TeX under progressive math rendering with exact reproduction steps, test direct links into closed proofs, copy, print and mobile. Compare all chapters and appendices with the source, report any mathematical gaps separately, and implement only the approved changes on a branch.
