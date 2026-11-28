@@ -33,6 +33,12 @@ Treat unexplained prose-heavy reasoning as a potential mathematical verification
 During reviews, distinguish **verified derivation**, **source-preserved research assertion**, **supplementary mathematical claim**, **numerical interpretation**, and **unverified proof gap**. A source-faithful rewrite is not independent certification of its research. Read `references/mathematical-exposition.md` and `references/scientific-rigor.md` for the detailed rubric. Record reviewed-but-unchanged sections alongside actual repairs.
 
 
+## Conceptual organization and proof reuse
+
+Beyond checking mathematical correctness, review whether sections group logically related concepts. Place foundational results where readers expect to find them and keep application-specific arguments near the research they support. Prefer one canonical proof for each reusable general result, with explicit cross-references from applications; avoid copying the same proof or moving indispensable application-specific estimates into an inaccessible appendix. Reorganize only when justified by reader dependency and maintenance benefit.
+
+Before any move, inventory the original stable IDs, equations, incoming links, table of contents and source correspondence. After moving, verify that old URL fragments, search, disclosures, copying, printing and navigation still work. A fully correct calculation should not be expanded merely for appearances. Read `references/mathematical-exposition.md` for detailed relocation and duplication checks.
+
 ## 3. Work in stages
 
 Read `references/workflow.md` for detailed phase gates and deliverables. In guided mode, stop after each requested review or approval gate. In end-to-end mode, proceed through the stages with internal checks; do not stop unnecessarily. If asked for a review only, do not edit. If asked to implement only a chapter, do not start the next one. If the user explicitly requests a finished project, deliver a useful artifact in the current run rather than promising later work.
@@ -133,6 +139,19 @@ For mathematics-heavy or theoretical-science work, include a dedicated pass afte
 This gate is not permission to add theorem counts, repeat textbook chapters or inflate the monograph. Its goal is **greater mathematical verifiability with less redundant prose**.
 
 
+## Cross-section conceptual organization checkpoint
+
+After the mathematical rigor pass, verify that the **location and reuse** of results are coherent:
+
+1. Build a dependency map of general definitions and theorems versus their specialized applications.
+2. Identify sections mixing unrelated topics and abstract proofs duplicated across chapters. Do not presume either is incorrect mathematically.
+3. Consider moving a reusable result to its natural foundational home; choose *retain* if relocation would disrupt the established learning flow without clear benefit.
+4. Preserve one canonical proof; leave application-specific verification and nontrivial estimates in the research chapter, with links to prerequisites.
+5. Build a before/after map of equation/fragment IDs, incoming links, theorem catalogue, notation, contents and search labels; retain old link targets wherever possible.
+6. Regression-test direct old links, history, moved-proof disclosure, math typesetting, search, print, keyboard/touch and mobile width. Document any intentionally changed link and unavoidable limitation.
+
+This checkpoint improves *logical architecture*, not theorem count. A concise, correct proof is a positive result and should generally remain unchanged.
+
 ## Phase 8 — Consolidate
 
 Keep original theorem statements identifiable. Centralize repeated arguments and notation without losing context. Add a theorem/claim index when useful. Match visible headings, navigation labels and semantic cross-references. Confirm bibliographic records and publication statuses; remove internal filenames and references the user explicitly excludes. Do not claim external access unless tested. Preserve meaningful limitations of numerical and empirical evidence.
@@ -197,6 +216,12 @@ When a cited general theorem is a prerequisite, give its statement and applicabl
 Distinct nontrivial proof obligations should be independently inspectable. Display claims with assumptions, keep essential estimates visible, and make lengthy proofs individually expandable if the host supports accessible disclosure. These requirements address mathematical substance, not ornamental theorem count.
 
 
+## Correctness versus mathematical organization
+
+A derivation may be correct while its chapter placement, duplication or dependency order is poor. Audit these independently: first verify the actual mathematics, then evaluate whether each result belongs in a foundational section or in its application. Preserve a single complete abstract proof at its canonical location; link to it rather than repeatedly restating it. In a subsequent research application, **retain the specialized assumptions, operator estimates, domains and constants**, because citing a general theorem does not prove its hypotheses.
+
+When moving any result, preserve source attribution and the scope of its claim. Update incoming citations and verify all stable anchors, equation references and links. Treat relocation as an editorial change that still requires mathematical preservation and browser regression. Do not assume that moving a proof fixes a missing hypothesis or that a valid source proof certifies a stronger result.
+
 ## Complete statements and distinct proof obligations
 
 Use `mathematical-exposition.md` to distinguish statements, complete proofs, proof sketches, remarks and applications. Auditing an appendix is a mathematical task, not only a styling task. Verify every hypothesis, nontrivial inference and cited standard result; do not silently bridge research proof gaps by plausible text. A proof placed in `details` must remain complete and verifiable, while the visible statement retains its full scope. Differentiate correction of presentation from correction of a mathematical claim and record both.
@@ -254,6 +279,34 @@ Avoid a three-item roman-numbered list for \\(p,q>1\\), conjugacy and two functi
 
 ### Convergence lemmas
 Do not put a monotone convergence assertion, its simple-function argument and an application to boundary regularization in the same `<dd>`. State \\(f_n\\uparrow f\\) and the integral conclusion in a visible result, then provide the simple-function proof in a distinct proof, then give a precise application link. Likewise separate Fatou's \\(g_m=\\inf_{n\\ge m}f_n\\) argument and dominated convergence's integrable majorant argument.
+
+## Conceptual placement, dependency structure and non-duplicative proofs
+
+A passage can be **mathematically correct yet editorially misplaced**. In an independent structural pass, ask whether adjacent results belong to the same subject, whether their order follows logical prerequisites, and whether the reader can discover each result in the expected location. Avoid grouping unrelated theorems merely because the same later application uses them.
+
+Use a general pattern when appropriate: foundational integration and measurability in measure-theoretic preliminaries; normed-space completeness and abstract contraction in functional analysis; model-specific operator estimates and applications in the research chapter. This is an **example of a dependency principle**, not mandatory appendix numbering or a rule confined to PDEs. Reorganize only when the clarity gain outweighs changes to the user's established structure.
+
+### Cross-section proof ownership
+
+Give each nontrivial reusable abstract theorem one clear **canonical home**. A later chapter should cite that result and prove only its application-specific hypotheses and estimates. In particular, do not copy a full contraction proof into every weighted fixed-point application, nor repeat a generic integration-measurability proof in several operator sections. Conversely, do not remove model-specific estimates essential to establishing that the abstract theorem applies.
+
+Before moving content, record (a) its logical prerequisites, (b) where it is used, (c) the original stable anchors and numbered equations, and (d) all incoming links from chapters, glossary, catalogue, navigation and search. Keep existing fragment IDs on the relocated result whenever possible. Update section labels, headings and links consistently; verify direct URL fragments, back/forward navigation, search, proof expansion and print after relocation. Do not create duplicate IDs or silently break saved links. If retaining a lightweight forwarding note provides the safest navigation, make it concise and avoid duplicating the entire proof.
+
+### Precision without theorem inflation
+
+The *importance and reusability* of a fact—not its physical location—should determine whether it needs a named statement. Retain a compact derivation for a short application. For a general theorem, make the assumptions and conclusion readily visible and the nontrivial proof independently inspectable. If a correct proof already shows its decisive Cauchy, geometric-series or integration estimate, preserve it rather than lengthening it. A polished result has a clear purpose, a verifiable justification and no redundant narration.
+
+### Structural review questions
+
+- Do definitions and prerequisite theorems appear before their applications, or have dependable links?
+- Does one section silently mix logically unrelated results?
+- Does the same abstract proof appear in multiple places instead of having a canonical reference?
+- Are the problem-specific assumptions and inequalities still checked at each application?
+- Would relocation actually improve the learning sequence, or merely shuffle content?
+- Can the author move the statement without changing mathematical meaning, numbering, link targets or existing design?
+- Are proof disclosures individually accessible and are relocated links still functional on narrow mobile browsers?
+
+Classify the decision as **retain**, **relocate**, **cross-reference instead of repeat**, or **needs author review**. Record why the action improves reader understanding, not just that it changes a heading.
 
 ## Mathematical consistency and rigor pass
 
@@ -526,6 +579,19 @@ State exactly what remains unverified. No implementation in a review-only task.
 - Browser/mobile checks for new proof disclosures, math overflow, deep linking, copy, search and print:
 
 
+## Conceptual organization and cross-reference audit
+
+| Result / section | Current location | Mathematically correct? | Proper conceptual home? | Duplicated elsewhere? | Decision: retain / relocate / cross-reference / review | Canonical proof and specialized application |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- Dependency order before/after and rationale for any move:
+- Stable IDs, equation numbers, inbound links, contents labels, bibliography and glossary impact:
+- Direct legacy fragments and browser history verified:
+- Duplicated abstract proofs removed without deleting research-specific estimates:
+- Independent proof disclosure, search, copy, print, keyboard/touch and mobile regression evidence:
+- Existing correct derivations deliberately retained without unnecessary expansion:
+
 ## Mathematical exposition and proof audit
 
 - Per-section result/assumption/proof ID inventory and source correspondence:
@@ -624,6 +690,8 @@ Preserve: [source results, assumptions, proofs, equation numbers, links, data, n
 Do not: [unapproved research claims, unrelated redesign, next chapter, deployment].
 
 Before editing, inspect the actual base and relevant sources. Record a preservation baseline. Implement the approved changes, test the actual output, compare with the baseline and document any intentional differences. Report actual test results, failures, untested cases and remaining limitations. Deliver the updated artifact and clear next steps. Keep the prior version intact unless explicitly instructed otherwise.
+
+For structural mathematical revisions, independently assess **mathematical correctness**, **conceptual placement**, and **duplication**. Identify the canonical home for reusable definitions or proofs, verify prerequisite order, and make a retain/relocate/cross-reference decision with a concise rationale. Preserve specialized application estimates. Before relocating content inventory stable IDs, equation numbers, internal incoming links, contents, glossary and citation mapping. After relocation check the old fragment URLs, search, back/forward, proof expansion, print, copying and narrow mobile layout. Do not lengthen already-correct proofs merely to appear formal.
 
 For mathematical-consistency revisions, audit the full mathematical article as context even when edits target a few sections. Prioritize prose that hides a bound, a convergence hypothesis, an independence step, or an essential definition. Inventory each section as revised / reviewed unchanged / unresolved. Make significant claims and estimates visible; place distinct substantial proofs in independently expandable sections; avoid gratuitous formalism or changing existing research conclusions. Verify exact constants, assumptions, notation and source correspondence, and report research-altering discrepancies for human review rather than silently fixing them.
 
