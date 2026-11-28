@@ -43,6 +43,12 @@ When a cited general theorem is a prerequisite, give its statement and applicabl
 
 Distinct nontrivial proof obligations should be independently inspectable. Display claims with assumptions, keep essential estimates visible, and make lengthy proofs individually expandable if the host supports accessible disclosure. These requirements address mathematical substance, not ornamental theorem count.
 
+## Correctness versus mathematical organization
+
+A derivation may be correct while its chapter placement, duplication or dependency order is poor. Audit these independently: first verify the actual mathematics, then evaluate whether each result belongs in a foundational section or in its application. Preserve a single complete abstract proof at its canonical location; link to it rather than repeatedly restating it. In a subsequent research application, **retain the specialized assumptions, operator estimates, domains and constants**, because citing a general theorem does not prove its hypotheses.
+
+When moving any result, preserve source attribution and the scope of its claim. Update incoming citations and verify all stable anchors, equation references and links. Treat relocation as an editorial change that still requires mathematical preservation and browser regression. Do not assume that moving a proof fixes a missing hypothesis or that a valid source proof certifies a stronger result.
+
 ## Complete statements and distinct proof obligations
 
 Use `mathematical-exposition.md` to distinguish statements, complete proofs, proof sketches, remarks and applications. Auditing an appendix is a mathematical task, not only a styling task. Verify every hypothesis, nontrivial inference and cited standard result; do not silently bridge research proof gaps by plausible text. A proof placed in `details` must remain complete and verifiable, while the visible statement retains its full scope. Differentiate correction of presentation from correction of a mathematical claim and record both.
