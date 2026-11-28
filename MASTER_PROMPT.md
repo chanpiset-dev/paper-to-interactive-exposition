@@ -26,6 +26,13 @@ Use `templates/project-brief.md` and `templates/source-ledger.md` when starting 
 - Use natural mathematical exposition: complete visible statements, separately identifiable proofs, compact assumptions where appropriate, consistent inline/display notation and no unexplained raw TeX; use the dedicated mathematical-exposition guide.
 - Report only tests actually run, their environment, results and outstanding limitations. Do not claim formal proof certification or comprehensive accessibility based on a small test.
 
+## Mathematical consistency standard for every theoretical project
+
+Treat unexplained prose-heavy reasoning as a potential mathematical verification problem, not only an editorial defect. Review the whole work and prioritize hidden proof obligations: intermediate inequalities, conditional independence, exact assumptions, limits with explicit convergence modes, and reusable definitions. Prefer a concise visible result and the decisive estimate, with separate accessible expandable proofs for genuinely different arguments. Avoid redundant theorem boxes, unnecessarily enumerated assumptions, and artificial formalism. Cite complete standard prerequisites rather than improvising pseudo-proofs.
+
+During reviews, distinguish **verified derivation**, **source-preserved research assertion**, **supplementary mathematical claim**, **numerical interpretation**, and **unverified proof gap**. A source-faithful rewrite is not independent certification of its research. Read `references/mathematical-exposition.md` and `references/scientific-rigor.md` for the detailed rubric. Record reviewed-but-unchanged sections alongside actual repairs.
+
+
 ## 3. Work in stages
 
 Read `references/workflow.md` for detailed phase gates and deliverables. In guided mode, stop after each requested review or approval gate. In end-to-end mode, proceed through the stages with internal checks; do not stop unnecessarily. If asked for a review only, do not edit. If asked to implement only a chapter, do not start the next one. If the user explicitly requests a finished project, deliver a useful artifact in the current run rather than promising later work.
@@ -112,6 +119,20 @@ Perform distinct passes, not a single generic review:
 
 Use severity P0 (invalid claim, broken interaction, lost content, publication/privacy issue), P1 (important usability or proof clarity), P2 (polish). For review-only requests produce the report and a prioritized implementation brief, not modified files. Fix P0 before release. After approval implement only selected changes and run regression checks.
 
+## Cross-section mathematical consistency checkpoint
+
+For mathematics-heavy or theoretical-science work, include a dedicated pass after the scientific audit and before consolidation:
+
+1. Inventory every main and appendix section, including material already considered polished; classify statements and proofs, and mark unchanged sections explicitly.
+2. Rank missing assumptions, unexplained estimate transitions, inconsistent definitions, improperly claimed convergence, and prose mixing distinct arguments by severity.
+3. Correct local exposition issues with precise intermediate mathematics and short readable transitions. Preserve source-level research theorems and flag substantive contradictions for author review.
+4. Split substantial independent proofs into independently accessible disclosures where the UI supports it; keep statements and hypotheses visible.
+5. Cross-check notation, normalizations, coefficients and citations across chapters, appendices and interactive models.
+6. Re-test actual expanded proofs, deep links, keyboard/touch, search, math rendering, print, equations and mobile layouts. Distinguish simulated viewport tests from physical-device tests.
+
+This gate is not permission to add theorem counts, repeat textbook chapters or inflate the monograph. Its goal is **greater mathematical verifiability with less redundant prose**.
+
+
 ## Phase 8 — Consolidate
 
 Keep original theorem statements identifiable. Centralize repeated arguments and notation without losing context. Add a theorem/claim index when useful. Match visible headings, navigation labels and semantic cross-references. Confirm bibliographic records and publication statuses; remove internal filenames and references the user explicitly excludes. Do not claim external access unless tested. Preserve meaningful limitations of numerical and empirical evidence.
@@ -164,6 +185,17 @@ Read exact supplied sources; cite their actual titles/authors/year and publicati
 ## Scientific review checklist
 
 For every result: identify statement, prerequisites, evidence or proof, edge cases, limitations and dependencies. Classify as supported, conditional, unclear, contradicted, or unverified. For every discrepancy report exact location, why it matters, evidence, proposed correction and whether the correction alters a source claim. Never resolve contradictory manuscripts silently. For publication, explain that source review, numerical reproduction and peer review are different activities.
+
+## Independent mathematical consistency audit
+
+A correct-looking final formula does not certify the argument that leads to it. In a dedicated rigor pass, review *each section and appendix* for unstated hypotheses, hidden intermediate steps, inconsistent recurring definitions and unsupported limit transitions. Classify every significant claim: source theorem, cited prerequisite, derived identity, proved supplementary result, conditional result, numerical/empirical claim, interpretation or open question. Mark sections inspected but unchanged, rather than only reporting revisions.
+
+For nontrivial algebra, present at least the decisive intermediate equality or inequality; verify constants, sign, indexing, normalization, parameter ranges and dimensions. For a limit, identify the exact convergence mode, measurability/integrability and compactness or domination requirement. For integration against a parameter, check product measurability and the conditions under which positive/negative parts and Fubini/Tonelli may be used. For random processes, distinguish conditional from unconditional independence, exact finite-dimensional laws from whole-path laws, and stochastic sampling error from discretization bias. For fixed-point theorems, check the geometric tail, completeness, and the scope of uniqueness.
+
+When a cited general theorem is a prerequisite, give its statement and applicable assumptions accurately; deriving a context-specific normalization is usually more valuable than a broad, incomplete textbook proof. Do not quietly replace a foundational research theorem to resolve a proof concern; document the precise issue and escalate research-altering corrections to author review.
+
+Distinct nontrivial proof obligations should be independently inspectable. Display claims with assumptions, keep essential estimates visible, and make lengthy proofs individually expandable if the host supports accessible disclosure. These requirements address mathematical substance, not ornamental theorem count.
+
 
 ## Complete statements and distinct proof obligations
 
@@ -222,6 +254,42 @@ Avoid a three-item roman-numbered list for \\(p,q>1\\), conjugacy and two functi
 
 ### Convergence lemmas
 Do not put a monotone convergence assertion, its simple-function argument and an application to boundary regularization in the same `<dd>`. State \\(f_n\\uparrow f\\) and the integral conclusion in a visible result, then provide the simple-function proof in a distinct proof, then give a precise application link. Likewise separate Fatou's \\(g_m=\\inf_{n\\ge m}f_n\\) argument and dominated convergence's integrable majorant argument.
+
+## Mathematical consistency and rigor pass
+
+Treat *proof readability* as a mathematical quality issue, not merely copyediting. A long paragraph may be grammatically clear while hiding several distinct proof obligations. Review the entire article, including appendices, instead of assuming previously edited sections are complete. For each consequential passage, identify its precise role and use the least formal structure that makes the mathematics inspectable.
+
+A recommended sequence is **definition (if needed) → hypotheses and visible conclusion → decisive displayed estimate → individually expandable proof → brief interpretation**. This is a preference, not a fixed template: elementary identities and physical intuition rarely require a boxed proposition. Preserve concise natural prose where it helps readers understand equations.
+
+### Intermediate estimates and logical checkpoints
+
+Where a derivation claims a limit, bound, cancellation, independence, density, or comparison, expose the *decisive* intermediate mathematical step, not simply a final formula and a verbal assertion. Typical checkpoints include:
+
+- The actual inequality, with constants, domains, quantifiers and parameter dependencies. Check indexing, the direction of inequalities, endpoints and normalization.
+- A named sequence and convergence mode (pointwise, almost everywhere, in probability, weak, strong, `L^p`, uniform), with the topology of the conclusion.
+- For dominated convergence, a concrete integrable majorant and the domain on which it dominates; for monotone convergence, the appropriate order and sign; for Fubini, a valid integrability condition (or Tonelli's nonnegative setting).
+- For stochastic/empirical calculations, conditioning or sampling assumptions, covariance/independence justification, and explicit differentiation between exact law, approximation, estimator variance and bias.
+- For completeness or fixed-point arguments, the Cauchy estimate, completeness invoked, limiting identity and uniqueness comparison.
+- For boundary or operator problems, trace conditions, sign conventions, function spaces and operator domains.
+
+When a prerequisite is standard and external to the work's scope, **cite its precise version and verify applicability** instead of presenting an incomplete proof. A concise derivation can cite one foundational theorem while fully proving the application-specific coefficients and bounds.
+
+### Individual proof units
+
+Separate independent results into independent semantic proof disclosures, rather than one enormous `<details>` containing unrelated theorems. Examples: stochastic isometry vs extension by completion vs localization; reflection principle vs exponential moments; an operator contraction vs product-measure measurability. Keep all assumptions and conclusions outside disclosures; title each proof descriptively. Do not proliferate toggles for one-line consequences or split logically inseparable computations.
+
+### Mathematics before/after checklist
+
+1. **Exact source:** Did the edit preserve the research claim, assumptions, evidence status and relevant bibliography?
+2. **Statement:** Is every meaningful object defined, with a correct conclusion and scope?
+3. **Proof:** Is every important equality, bound and limit justified or supported by a precise cited prerequisite?
+4. **Consistency:** Do symbols, constants, signs, units and normalization agree with prior sections, figures and appendices?
+5. **Conciseness:** Did formalization eliminate redundant narration rather than add unnecessary length?
+6. **Rendering:** Are newly visible formulas correct at desktop and mobile widths, when proofs are independently opened, linked to, searched, copied and printed?
+7. **Disclosure:** Can each substantive proof be reached and expanded on its own, without depending on an unrelated disclosure?
+8. **Evidence:** Is the performed mathematical review distinguishable from independent verification of every original research theorem?
+
+Keep a per-section inventory marking *revised*, *reviewed unchanged*, and *unresolved/needs source verification*. Do not replace a questionable foundational research theorem without authorization: report the precise discrepancy and its consequences.
 
 ## Source-preservation and test gate
 
@@ -442,6 +510,22 @@ State exactly what remains unverified. No implementation in a review-only task.
 - Physical iPhone Safari / in-app browser: PASS / FAIL / NOT RUN; device and steps:
 - Hosted URL, deployed commit, workflow conclusion and remaining blockers:
 
+## Mathematical consistency and intermediate-estimate audit
+
+| Section / appendix | Claim or proof obligation | Exact source / current assertion | Hidden assumption, estimate, or convergence gap | Action: revised / unchanged / unresolved | Mathematical verification performed | Changes a research conclusion? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- Distinct proof units separated (visible statement; independent expandable proof when appropriate):
+- Intermediate estimates actually derived and checked, including constants and parameter dependencies:
+- Exact convergence modes, integrable dominators, conditional independence or operator-domain assumptions:
+- Cross-section notation and normalization consistency:
+- Cited standard prerequisites vs independently checked application-specific results:
+- Open discrepancies needing author review (do not silently alter established theorems):
+- Evidence that the rewrite reduced redundant prose without unnecessary formalism:
+- Browser/mobile checks for new proof disclosures, math overflow, deep linking, copy, search and print:
+
+
 ## Mathematical exposition and proof audit
 
 - Per-section result/assumption/proof ID inventory and source correspondence:
@@ -540,6 +624,9 @@ Preserve: [source results, assumptions, proofs, equation numbers, links, data, n
 Do not: [unapproved research claims, unrelated redesign, next chapter, deployment].
 
 Before editing, inspect the actual base and relevant sources. Record a preservation baseline. Implement the approved changes, test the actual output, compare with the baseline and document any intentional differences. Report actual test results, failures, untested cases and remaining limitations. Deliver the updated artifact and clear next steps. Keep the prior version intact unless explicitly instructed otherwise.
+
+For mathematical-consistency revisions, audit the full mathematical article as context even when edits target a few sections. Prioritize prose that hides a bound, a convergence hypothesis, an independence step, or an essential definition. Inventory each section as revised / reviewed unchanged / unresolved. Make significant claims and estimates visible; place distinct substantial proofs in independently expandable sections; avoid gratuitous formalism or changing existing research conclusions. Verify exact constants, assumptions, notation and source correspondence, and report research-altering discrepancies for human review rather than silently fixing them.
+
 
 For mobile/performance revisions, read the mobile stability guide, record a comparable baseline, distinguish confirmed causes from hypotheses, preserve scientific results and test repeated visits, direct anchors and real devices where available. Report resource measurements and any unverified iOS behavior. Do not claim deployment success until the workflow and hosted output are verified.
 

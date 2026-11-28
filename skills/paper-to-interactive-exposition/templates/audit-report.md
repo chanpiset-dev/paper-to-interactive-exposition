@@ -42,6 +42,21 @@ State exactly what remains unverified. No implementation in a review-only task.
 - Physical iPhone Safari / in-app browser: PASS / FAIL / NOT RUN; device and steps:
 - Hosted URL, deployed commit, workflow conclusion and remaining blockers:
 
+## Mathematical consistency and intermediate-estimate audit
+
+| Section / appendix | Claim or proof obligation | Exact source / current assertion | Hidden assumption, estimate, or convergence gap | Action: revised / unchanged / unresolved | Mathematical verification performed | Changes a research conclusion? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- Distinct proof units separated (visible statement; independent expandable proof when appropriate):
+- Intermediate estimates actually derived and checked, including constants and parameter dependencies:
+- Exact convergence modes, integrable dominators, conditional independence or operator-domain assumptions:
+- Cross-section notation and normalization consistency:
+- Cited standard prerequisites vs independently checked application-specific results:
+- Open discrepancies needing author review (do not silently alter established theorems):
+- Evidence that the rewrite reduced redundant prose without unnecessary formalism:
+- Browser/mobile checks for new proof disclosures, math overflow, deep linking, copy, search and print:
+
 ## Mathematical exposition and proof audit
 
 - Per-section result/assumption/proof ID inventory and source correspondence:

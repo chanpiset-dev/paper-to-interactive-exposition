@@ -44,6 +44,19 @@ Perform distinct passes, not a single generic review:
 
 Use severity P0 (invalid claim, broken interaction, lost content, publication/privacy issue), P1 (important usability or proof clarity), P2 (polish). For review-only requests produce the report and a prioritized implementation brief, not modified files. Fix P0 before release. After approval implement only selected changes and run regression checks.
 
+## Cross-section mathematical consistency checkpoint
+
+For mathematics-heavy or theoretical-science work, include a dedicated pass after the scientific audit and before consolidation:
+
+1. Inventory every main and appendix section, including material already considered polished; classify statements and proofs, and mark unchanged sections explicitly.
+2. Rank missing assumptions, unexplained estimate transitions, inconsistent definitions, improperly claimed convergence, and prose mixing distinct arguments by severity.
+3. Correct local exposition issues with precise intermediate mathematics and short readable transitions. Preserve source-level research theorems and flag substantive contradictions for author review.
+4. Split substantial independent proofs into independently accessible disclosures where the UI supports it; keep statements and hypotheses visible.
+5. Cross-check notation, normalizations, coefficients and citations across chapters, appendices and interactive models.
+6. Re-test actual expanded proofs, deep links, keyboard/touch, search, math rendering, print, equations and mobile layouts. Distinguish simulated viewport tests from physical-device tests.
+
+This gate is not permission to add theorem counts, repeat textbook chapters or inflate the monograph. Its goal is **greater mathematical verifiability with less redundant prose**.
+
 ## Phase 8 — Consolidate
 
 Keep original theorem statements identifiable. Centralize repeated arguments and notation without losing context. Add a theorem/claim index when useful. Match visible headings, navigation labels and semantic cross-references. Confirm bibliographic records and publication statuses; remove internal filenames and references the user explicitly excludes. Do not claim external access unless tested. Preserve meaningful limitations of numerical and empirical evidence.

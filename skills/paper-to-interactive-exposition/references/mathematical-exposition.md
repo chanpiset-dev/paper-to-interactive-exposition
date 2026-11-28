@@ -55,3 +55,39 @@ Do not put a monotone convergence assertion, its simple-function argument and an
 Start with the **exact current canonical source** and existing scientific audit, not just screenshots, filenames or previous code. Record result/assumption IDs, theorem numbering, math expressions (including original TeX), equation tags, links, bibliography, simulation algorithms, data and figures. Compare before/after and explain intentional reformatting. Do not introduce research results, silently fix proofs, shorten mathematical conditions, change scientific claims or discard content. Test the real built site over HTTP/HTTPS and at its deployed subpath.
 
 Check every chapter and appendix in a complete sweep; inspect mathematical prose, expanded and collapsed proofs, deep links, notation and rendered DOM. Test raw-TeX failures by scrolling actual sections into view and waiting for MathJax to finish, excluding deliberate code examples and hidden source stores. Test keyboard/touch proof toggles, print, search, copy, equation numbering, navigation, mobile overflow and repeat visits. Benchmark rendering/memory against the baseline on the same environment; keep the mobile-stability guide's requirements. Distinguish actual WebKit/iOS from Chromium emulation. Report PASS/FAIL/NOT RUN with evidence; static checks and a single screenshot do not certify all formulas or proofs.
+
+## Mathematical consistency and rigor pass
+
+Treat *proof readability* as a mathematical quality issue, not merely copyediting. A long paragraph may be grammatically clear while hiding several distinct proof obligations. Review the entire article, including appendices, instead of assuming previously edited sections are complete. For each consequential passage, identify its precise role and use the least formal structure that makes the mathematics inspectable.
+
+A recommended sequence is **definition (if needed) → hypotheses and visible conclusion → decisive displayed estimate → individually expandable proof → brief interpretation**. This is a preference, not a fixed template: elementary identities and physical intuition rarely require a boxed proposition. Preserve concise natural prose where it helps readers understand equations.
+
+### Intermediate estimates and logical checkpoints
+
+Where a derivation claims a limit, bound, cancellation, independence, density, or comparison, expose the *decisive* intermediate mathematical step, not simply a final formula and a verbal assertion. Typical checkpoints include:
+
+- The actual inequality, with constants, domains, quantifiers and parameter dependencies. Check indexing, the direction of inequalities, endpoints and normalization.
+- A named sequence and convergence mode (pointwise, almost everywhere, in probability, weak, strong, `L^p`, uniform), with the topology of the conclusion.
+- For dominated convergence, a concrete integrable majorant and the domain on which it dominates; for monotone convergence, the appropriate order and sign; for Fubini, a valid integrability condition (or Tonelli's nonnegative setting).
+- For stochastic/empirical calculations, conditioning or sampling assumptions, covariance/independence justification, and explicit differentiation between exact law, approximation, estimator variance and bias.
+- For completeness or fixed-point arguments, the Cauchy estimate, completeness invoked, limiting identity and uniqueness comparison.
+- For boundary or operator problems, trace conditions, sign conventions, function spaces and operator domains.
+
+When a prerequisite is standard and external to the work's scope, **cite its precise version and verify applicability** instead of presenting an incomplete proof. A concise derivation can cite one foundational theorem while fully proving the application-specific coefficients and bounds.
+
+### Individual proof units
+
+Separate independent results into independent semantic proof disclosures, rather than one enormous `<details>` containing unrelated theorems. Examples: stochastic isometry vs extension by completion vs localization; reflection principle vs exponential moments; an operator contraction vs product-measure measurability. Keep all assumptions and conclusions outside disclosures; title each proof descriptively. Do not proliferate toggles for one-line consequences or split logically inseparable computations.
+
+### Mathematics before/after checklist
+
+1. **Exact source:** Did the edit preserve the research claim, assumptions, evidence status and relevant bibliography?
+2. **Statement:** Is every meaningful object defined, with a correct conclusion and scope?
+3. **Proof:** Is every important equality, bound and limit justified or supported by a precise cited prerequisite?
+4. **Consistency:** Do symbols, constants, signs, units and normalization agree with prior sections, figures and appendices?
+5. **Conciseness:** Did formalization eliminate redundant narration rather than add unnecessary length?
+6. **Rendering:** Are newly visible formulas correct at desktop and mobile widths, when proofs are independently opened, linked to, searched, copied and printed?
+7. **Disclosure:** Can each substantive proof be reached and expanded on its own, without depending on an unrelated disclosure?
+8. **Evidence:** Is the performed mathematical review distinguishable from independent verification of every original research theorem?
+
+Keep a per-section inventory marking *revised*, *reviewed unchanged*, and *unresolved/needs source verification*. Do not replace a questionable foundational research theorem without authorization: report the precise discrepancy and its consequences.
