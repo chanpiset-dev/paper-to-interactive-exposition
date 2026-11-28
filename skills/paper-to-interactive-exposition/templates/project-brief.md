@@ -22,3 +22,12 @@
 | Section | Question/objective | Prerequisites | Claims/equations | Examples | Figures | Source locations | Dependencies |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
+
+## Mobile and runtime contract
+
+- Supported devices / browsers / physical device access:
+- Estimated math, DOM, canvas, data and worker workload:
+- Startup, responsiveness and memory budgets / measurement method:
+- Publication architecture and alternative if budgets fail:
+- Deep-link and search preservation strategy:
+- Mobile acceptance and hosted deployment gate:

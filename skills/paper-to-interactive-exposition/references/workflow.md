@@ -51,3 +51,7 @@ Keep original theorem statements identifiable. Centralize repeated arguments and
 ## Phase 9 — Handoff
 
 Deliver ZIP or repository patch plus README, source map, build commands, data provenance, tests and verification report. Include generated static pages if useful. Explain the source of truth, what was tested, any decisions made, and what remains pending. Do not silently publish or mutate remote repositories. If the user wants a standalone file, build an offline export when feasible; distinguish it from the editable project.
+
+## Cross-phase mobile stability gate
+
+In phases 0–1 record target devices and resource budgets; in phases 3–4 estimate figure allocation and choose publication architecture using `mobile-stability.md`. In phase 5 test a representative heavy slice at phone/tablet widths and WebKit if available; in phase 6 measure cumulative growth as sections are added. In phases 7–9 run the mobile acceptance matrix, scientific regression and hosted deployment checks. Treat reproducible crashes, blocking overlays and content loss as P0. Physical iPhone tests unavailable to the agent remain explicitly pending, not passed.
