@@ -57,6 +57,19 @@ For mathematics-heavy or theoretical-science work, include a dedicated pass afte
 
 This gate is not permission to add theorem counts, repeat textbook chapters or inflate the monograph. Its goal is **greater mathematical verifiability with less redundant prose**.
 
+## Cross-section conceptual organization checkpoint
+
+After the mathematical rigor pass, verify that the **location and reuse** of results are coherent:
+
+1. Build a dependency map of general definitions and theorems versus their specialized applications.
+2. Identify sections mixing unrelated topics and abstract proofs duplicated across chapters. Do not presume either is incorrect mathematically.
+3. Consider moving a reusable result to its natural foundational home; choose *retain* if relocation would disrupt the established learning flow without clear benefit.
+4. Preserve one canonical proof; leave application-specific verification and nontrivial estimates in the research chapter, with links to prerequisites.
+5. Build a before/after map of equation/fragment IDs, incoming links, theorem catalogue, notation, contents and search labels; retain old link targets wherever possible.
+6. Regression-test direct old links, history, moved-proof disclosure, math typesetting, search, print, keyboard/touch and mobile width. Document any intentionally changed link and unavoidable limitation.
+
+This checkpoint improves *logical architecture*, not theorem count. A concise, correct proof is a positive result and should generally remain unchanged.
+
 ## Phase 8 — Consolidate
 
 Keep original theorem statements identifiable. Centralize repeated arguments and notation without losing context. Add a theorem/claim index when useful. Match visible headings, navigation labels and semantic cross-references. Confirm bibliographic records and publication statuses; remove internal filenames and references the user explicitly excludes. Do not claim external access unless tested. Preserve meaningful limitations of numerical and empirical evidence.
