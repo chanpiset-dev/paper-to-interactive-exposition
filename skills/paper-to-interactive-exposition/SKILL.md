@@ -26,6 +26,12 @@ Use `templates/project-brief.md` and `templates/source-ledger.md` when starting 
 - Use natural mathematical exposition: complete visible statements, separately identifiable proofs, compact assumptions where appropriate, consistent inline/display notation and no unexplained raw TeX; use the dedicated mathematical-exposition guide.
 - Report only tests actually run, their environment, results and outstanding limitations. Do not claim formal proof certification or comprehensive accessibility based on a small test.
 
+## Mathematical consistency standard for every theoretical project
+
+Treat unexplained prose-heavy reasoning as a potential mathematical verification problem, not only an editorial defect. Review the whole work and prioritize hidden proof obligations: intermediate inequalities, conditional independence, exact assumptions, limits with explicit convergence modes, and reusable definitions. Prefer a concise visible result and the decisive estimate, with separate accessible expandable proofs for genuinely different arguments. Avoid redundant theorem boxes, unnecessarily enumerated assumptions, and artificial formalism. Cite complete standard prerequisites rather than improvising pseudo-proofs.
+
+During reviews, distinguish **verified derivation**, **source-preserved research assertion**, **supplementary mathematical claim**, **numerical interpretation**, and **unverified proof gap**. A source-faithful rewrite is not independent certification of its research. Read `references/mathematical-exposition.md` and `references/scientific-rigor.md` for the detailed rubric. Record reviewed-but-unchanged sections alongside actual repairs.
+
 ## 3. Work in stages
 
 Read `references/workflow.md` for detailed phase gates and deliverables. In guided mode, stop after each requested review or approval gate. In end-to-end mode, proceed through the stages with internal checks; do not stop unnecessarily. If asked for a review only, do not edit. If asked to implement only a chapter, do not start the next one. If the user explicitly requests a finished project, deliver a useful artifact in the current run rather than promising later work.
